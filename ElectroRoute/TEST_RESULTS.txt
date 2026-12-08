@@ -1,0 +1,35 @@
+test_cross_origin_and_private_files (test_app.AppTests.test_cross_origin_and_private_files) ... 127.0.0.1 - - [06/Dec/2026 12:21:18] "PUT /api/local/kolkata HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] code 404, message Not Found
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /app.py HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] code 404, message Not Found
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /electroroute.db HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] code 404, message Not Found
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /../schema.sql HTTP/1.1" 404 -
+ok
+test_dashboard_assets_and_offline (test_app.AppTests.test_dashboard_assets_and_offline) ... 127.0.0.1 - - [06/Dec/2026 12:21:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/leaflet.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/workspace.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/study.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/demand.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/workspace.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /offline.html HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:18] "GET /assets/app.js HTTP/1.1" 200 -
+ok
+test_import_persists_across_restart (test_app.AppTests.test_import_persists_across_restart) ... 127.0.0.1 - - [06/Dec/2026 12:21:19] "GET /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:19] "PUT /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:19] "GET /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:19] "GET /api/local/bengal HTTP/1.1" 200 -
+ok
+test_invalid_update_retains_previous_dataset (test_app.AppTests.test_invalid_update_retains_previous_dataset) ... 127.0.0.1 - - [06/Dec/2026 12:21:20] "PUT /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:20] "PUT /api/local/kolkata HTTP/1.1" 422 -
+127.0.0.1 - - [06/Dec/2026 12:21:20] "GET /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:20] "PUT /api/local/kolkata HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:21:20] "GET /api/local/kolkata HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.546s
+
+OK

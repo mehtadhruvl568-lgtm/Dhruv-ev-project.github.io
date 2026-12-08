@@ -1,0 +1,22 @@
+ELECTROROUTE   |   Windows quick start
+
+1. Right-click the ZIP, choose Extract All, and open the ElectroRoute folder.
+2. Double-click start.bat. The local app uses Python 3.10 or newer.
+3. Your browser opens automatically. Keep the small terminal window open.
+   If the browser does not open, copy the address printed in the window.
+4. Search for Salt Lake and click a result. Select Map for the full street
+   map or Split to see the site's analysis next to the map.
+5. To stop, click the terminal window and press Ctrl+C.
+
+If Windows blocks start.bat or you do not have Python, you can open the
+hosted edition in your browser and sign in with your ChatGPT account:
+https://electroroute-kolkata-planner-dm.foamybear4096.chatgpt.site/
+
+If you already have Python, you can also run python app.py from the
+extracted folder. There are no pip packages, build steps or API keys to set up.
+
+Without internet, the local dashboard, bundled data, 500 m analysis and
+imports still work. For a fully self-contained coordinate map, double-click
+static/offline.html. Detailed OpenStreetMap streets need internet.
+
+The 25 Kolkata sites and their scores are a synthetic planning exercise.
