@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dhruv Mehta’s curriculum vitae, education, technical projects, skills and academic distinctions."><meta name="theme-color" content="#f1f0ed"><title>Dhruv Mehta | Curriculum Vitae</title><link rel="stylesheet" href="cv.css"></head>
-<body><a class="skip" href="#cv">Skip to CV</a><header class="toolbar"><div class="toolbar-inner"><a class="signature" href="#cv" aria-label="Dhruv Mehta, top of CV">dm<span>.</span></a><span class="toolbar-title">Curriculum vitae</span><button id="print" type="button">Print / Save PDF</button></div></header>
-<main class="sheet" id="cv"><header class="identity"><div class="intro"><p class="eyebrow">Curriculum vitae</p><h1>Dhruv Mehta</h1><p class="specialty">Computer Science &amp; Applied Machine Learning</p><div class="profiles"><a href="https://www.linkedin.com/in/dhruvmehta4444">LinkedIn<span class="print-url"> · linkedin.com/in/dhruvmehta4444</span></a><span aria-hidden="true">/</span><a href="https://github.com/mehtadhruvl568-lgtm">GitHub<span class="print-url"> · github.com/mehtadhruvl568-lgtm</span></a></div></div><figure class="portrait"><img src="https://avatars.githubusercontent.com/u/260246373?s=320" width="240" height="240" alt="Dhruv Mehta’s GitHub profile picture"></figure></header>
-<div class="columns"><div class="primary">
-<section aria-labelledby="edu"><h2 id="edu">Education</h2><article class="entry"><p class="label">2028–2030 · Incoming</p><h3>Indian Institute of Technology Bombay</h3><p>Master of Technology (M.Tech)</p></article><article class="entry"><h3>Institute of Engineering &amp; Management, Kolkata</h3><p>B.Tech in Computer Science and Business Systems</p></article></section>
-<section aria-labelledby="proj"><h2 id="proj">Selected projects</h2><article class="entry"><h3>ElectroRoute</h3><p>Built a planning dashboard for 25 candidate EV charging sites in Kolkata. It combines spatial demand analysis with a ridge regression model that forecasts next-day charging sessions.</p><a href="../">Live dashboard</a></article><article class="entry"><h3>StreamGuard</h3><p>Developed a livestream moderation prototype that blurs flagged video or mutes flagged audio during a broadcast.</p><a href="https://github.com/mehtadhruvl568-lgtm/StreamGuard">Project repository</a></article></section></div>
-<aside><section><h2>Profile</h2><p>I study computer science and build tools for real-world planning and media applications. My academic interests include machine learning research and teaching.</p></section><section><h2>Distinctions</h2><div class="award"><strong>All India Rank 16</strong><p>Entrance examination</p></div><div class="award"><strong>Reliance PG Scholar</strong><p>Postgraduate scholarship</p></div></section><section><h2>Technical skills</h2><dl><dt>Programming</dt><dd>C, Python, JavaScript</dd><dt>Machine learning</dt><dd>Ridge regression, forecasting, model evaluation</dd><dt>Tools</dt><dd>React, Leaflet, SQLite, GitHub</dd></dl></section></aside></div></main>
-<script>document.getElementById('print').addEventListener('click',()=>window.print());</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curriculum vitae, education, technical projects, skills and academic distinctions.">
+  <title>Dhruv Mehta | Curriculum Vitae</title>
+  <link rel="stylesheet" href="cv.css">
+  <script src="cv.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#cv">Skip to CV</a>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="signature" href="#cv" aria-label="Top of CV"><span id="initials">dm</span><b>.</b></a>
+      <span class="toolbar-title">Curriculum vitae</span>
+      <button id="print" type="button" disabled>Print / Save PDF</button>
+    </div>
+  </header>
+  <main id="cv" class="sheet" aria-busy="true">
+    <p id="loading" role="status">Loading CV…</p>
+    <noscript>Enable JavaScript to view this CV.</noscript>
+  </main>
+</body>
+</html>

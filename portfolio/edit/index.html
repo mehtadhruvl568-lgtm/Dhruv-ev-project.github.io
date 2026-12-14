@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CV editor · Dhruv Mehta</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="../cv.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">dm.</span><h1>CV editor</h1></div>
+    <div class="save" id="status" role="status">Opening CV…</div>
+    <a href="../" class="view" target="_blank" rel="noopener">View live CV</a>
+    <button id="switchView" class="mobile" disabled>Preview</button>
+    <button id="publish" class="primary" disabled>Publish</button>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <main>
+    <div id="tools">
+      <nav id="tabs" aria-label="Edit CV">
+        <button data-tab="profile" aria-pressed="true">Profile</button>
+        <button data-tab="sections" aria-pressed="false">Sections</button>
+        <button data-tab="design" aria-pressed="false">Design</button>
+      </nav>
+      <div class="scroll" id="form"><p>Loading your published details…</p></div>
+      <footer>
+        <button id="restore" class="quiet" disabled>Reset to live CV</button>
+        <button id="import" class="quiet" disabled>Open backup</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </footer>
+    </div>
+    <section class="preview" aria-label="Live preview">
+      <div class="preview-bar">
+        <strong>Live preview</strong>
+        <div class="segmented">
+          <button id="desktop" aria-pressed="true">Desktop</button>
+          <button id="phone" aria-pressed="false">Phone</button>
+        </div>
+        <button id="printDraft" class="quiet" disabled>Print / PDF</button>
+      </div>
+      <div class="stage">
+        <div id="paper"><iframe title="Your CV preview" id="preview" srcdoc="<!doctype html><html lang='en'><head><meta charset='utf-8'><link rel='stylesheet' href='../cv.css'><style>.sheet{margin:0;max-width:none;border:0;box-shadow:none}body{overflow:hidden}@media print{body{overflow:visible}}</style><base target='_blank'></head><body><main id='cv' class='sheet'></main></body></html>"></iframe></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="publishDialog" aria-labelledby="publishTitle">
+    <div class="dialog-heading"><h2 id="publishTitle">Publish your CV</h2><button class="quiet" id="close">Close</button></div>
+    <p>Only a GitHub account with write access to this repository can publish changes.</p>
+    <p id="conflict" role="status" hidden></p>
+    <ol>
+      <li><strong>Download your update</strong><p>Save the file as <b>cv.json</b>. If your browser adds a number, remove it from the filename. Hidden sections stay in this browser.</p>
+        <button class="primary" id="download">Download cv.json</button>
+      </li>
+      <li><strong>Upload it to GitHub</strong><p>Sign in, choose the file you just saved, then select <b>Commit changes</b> on the main branch. GitHub Pages will rebuild your CV.</p>
+        <a class="button" href="https://github.com/mehtadhruvl568-lgtm/Dhruv-ev-project.github.io/upload/main/portfolio" id="upload" target="_blank" rel="noopener">Open GitHub upload</a>
+      </li>
+    </ol>
+    <div class="check"><button id="check">Check live CV</button><span id="checkResult" role="status"></span></div>
+  </dialog>
+  <noscript>Enable JavaScript to open the editor.</noscript>
+</body>
+</html>

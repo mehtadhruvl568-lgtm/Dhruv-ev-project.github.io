@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "name": "Dhruv Mehta",
+  "headline": "Computer Science & Applied Machine Learning",
+  "photo": true,
+  "links": [
+    {
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/dhruvmehta4444"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/mehtadhruvl568-lgtm"
+    }
+  ],
+  "design": {
+    "theme": "paper",
+    "accent": "#843c37",
+    "font": "serif",
+    "layout": "split",
+    "spacing": "regular",
+    "size": "regular",
+    "shape": "square"
+  },
+  "sections": [
+    {
+      "title": "Education",
+      "column": "main",
+      "style": "entries",
+      "items": [
+        {
+          "date": "2028–2030 · Incoming",
+          "title": "Indian Institute of Technology Bombay",
+          "text": "Master of Technology (M.Tech)"
+        },
+        {
+          "title": "Institute of Engineering & Management, Kolkata",
+          "text": "B.Tech in Computer Science and Business Systems"
+        }
+      ]
+    },
+    {
+      "title": "Selected projects",
+      "column": "main",
+      "style": "entries",
+      "items": [
+        {
+          "title": "ElectroRoute",
+          "text": "Built a planning dashboard for 25 candidate EV charging sites in Kolkata. It combines spatial demand analysis with a ridge regression model that forecasts next-day charging sessions.",
+          "link": "Live dashboard",
+          "url": "https://mehtadhruvl568-lgtm.github.io/Dhruv-ev-project.github.io/"
+        },
+        {
+          "title": "StreamGuard",
+          "text": "Developed a livestream moderation prototype that blurs flagged video or mutes flagged audio during a broadcast.",
+          "link": "Project repository",
+          "url": "https://github.com/mehtadhruvl568-lgtm/StreamGuard"
+        }
+      ]
+    },
+    {
+      "title": "Profile",
+      "column": "side",
+      "style": "compact",
+      "items": [
+        {
+          "text": "I study computer science and build tools for real-world planning and media applications. My academic interests include machine learning research and teaching."
+        }
+      ]
+    },
+    {
+      "title": "Distinctions",
+      "column": "side",
+      "style": "compact",
+      "items": [
+        {
+          "title": "All India Rank 16",
+          "text": "Entrance examination"
+        },
+        {
+          "title": "Reliance PG Scholar",
+          "text": "Postgraduate scholarship"
+        }
+      ]
+    },
+    {
+      "title": "Technical skills",
+      "column": "side",
+      "style": "compact",
+      "items": [
+        {
+          "title": "Programming",
+          "text": "C, Python, JavaScript"
+        },
+        {
+          "title": "Machine learning",
+          "text": "Ridge regression, forecasting, model evaluation"
+        },
+        {
+          "title": "Tools",
+          "text": "React, Leaflet, SQLite, GitHub"
+        }
+      ]
+    }
+  ]
+}
