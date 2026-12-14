@@ -111,6 +111,14 @@ dialog::backdrop { background: #11241e66; }
 dialog p, .check span { font-size: .94rem; color: var(--muted); }
 #conflict { margin-top: 1rem; background: #fff4d6; color: #624707; padding: 1rem; border-radius: 6px; }
 ol { padding-left: 1.2rem; }
+dialog strong, dialog a { overflow-wrap: anywhere; }
+#copyStatus { display: inline-block; color: var(--green); font-size: .87rem; margin: .45rem 0 0 .25rem; }
+#manual { margin-top: .75rem; font-size: .91rem; }
+#prepared { margin-top: .4rem; font-size: .85rem; }
+.alternatives { margin-bottom: 1rem; }
+.alternatives button { margin: .8rem .6rem .8rem 0; }
+.alternatives p { font-size: .87rem; }
+kbd { font: 600 .87rem var(--sans, 'Segoe UI', sans-serif); }
 li { margin-block: 1.3rem; padding-left: .25rem; }
 li p { margin: .35rem 0 .8rem; }
 .check { border-top: 1px solid var(--border); padding-top: 1rem; gap: .8rem; }

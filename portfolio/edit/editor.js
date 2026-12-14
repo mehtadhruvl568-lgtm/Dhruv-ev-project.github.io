@@ -11,7 +11,6 @@ let base;
 let tab = "profile";
 let activeSection = null;
 let phone = false;
-let lastDownload = "";
 let changedElsewhere = false;
 
 function node(tag, text = "", cls = "") {
@@ -292,8 +291,17 @@ function showPanel(top = false) {
   pane.scrollTop = scrollTop;
 }
 
+function tidyDates(data) {
+  for (const section of data.sections) {
+    for (const item of section.items) {
+      if (item.date) item.date = item.date.replace(/\s*·\s*$/, "").trim();
+    }
+  }
+  return data;
+}
+
 function publicCopy() {
-  return { ...cv, sections: cv.sections.filter(section => !section.hidden) };
+  return tidyDates(structuredClone({ ...cv, sections: cv.sections.filter(section => !section.hidden) }));
 }
 
 function validateLinks(data) {
@@ -332,7 +340,7 @@ async function checkLive() {
       result.textContent = "The live CV matches your draft.";
       byId("conflict").hidden = true;
     } else if (latest !== base) {
-      result.textContent = "The live CV has other changes. Review it before uploading.";
+      result.textContent = "The live CV has other changes. Review it before publishing.";
     } else {
       result.textContent = "Your update is not live yet. Check again after GitHub finishes deploying.";
     }
@@ -351,6 +359,9 @@ byId("publish").onclick = async () => {
   const warning = byId("conflict");
   byId("checkResult").textContent = "";
   warning.hidden = true;
+  byId("manual").hidden = true;
+  byId("copyStatus").textContent = "";
+  byId("prepared").value = "";
   dialog.showModal();
   try {
     published = await readPublishedCV("../cv.json");
@@ -365,8 +376,29 @@ byId("publish").onclick = async () => {
   }
 };
 
+function prepareUpdate() {
+  return JSON.stringify(publicCopy(), null, 2) + "\n";
+}
+
+byId("copy").onclick = async () => {
+  const text = prepareUpdate();
+  const status = byId("copyStatus");
+  byId("manual").hidden = true;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Copied. Open GitHub below.";
+  } catch {
+    const selection = byId("prepared");
+    selection.value = text;
+    byId("manual").hidden = false;
+    selection.focus();
+    selection.select();
+    status.textContent = "Copy the selection below.";
+  }
+};
+
 byId("download").onclick = () => {
-  const file = new Blob([JSON.stringify(publicCopy(), null, 2) + "\n"], { type: "application/json" });
+  const file = new Blob([prepareUpdate()], { type: "application/json" });
   const link = node("a");
   link.href = URL.createObjectURL(file);
   link.download = "cv.json";
@@ -374,17 +406,9 @@ byId("download").onclick = () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-  lastDownload = JSON.stringify(publicCopy());
-  byId("checkResult").textContent = "File prepared. Upload cv.json in the next step.";
+  byId("checkResult").textContent = "Backup prepared.";
 };
 
-byId("upload").onclick = event => {
-  if (lastDownload !== JSON.stringify(publicCopy())) {
-    event.preventDefault();
-    byId("checkResult").textContent = "Download your latest changes first.";
-    byId("download").focus();
-  }
-};
 byId("close").onclick = () => dialog.close();
 byId("check").onclick = checkLive;
 byId("printDraft").onclick = () => preview.contentWindow.print();
@@ -452,7 +476,7 @@ async function start() {
   try {
     const draft = JSON.parse(localStorage.getItem(draftKey));
     if (draft) {
-      const saved = validateCV(draft.cv);
+      const saved = tidyDates(validateCV(draft.cv));
       if (JSON.stringify(saved) !== draft.base) {
         cv = saved;
         const matchesPublic = JSON.stringify(publicCopy()) === base;

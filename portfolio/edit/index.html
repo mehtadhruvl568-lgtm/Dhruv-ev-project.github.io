@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>CV editor · Dhruv Mehta</title>
-  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="editor.css?v=2">
   <script src="../cv.js" defer></script>
-  <script src="editor.js" defer></script>
+  <script src="editor.js?v=2" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -48,16 +48,32 @@
   </main>
   <dialog id="publishDialog" aria-labelledby="publishTitle">
     <div class="dialog-heading"><h2 id="publishTitle">Publish your CV</h2><button class="quiet" id="close">Close</button></div>
-    <p>Only a GitHub account with write access to this repository can publish changes.</p>
+    <p>Use the same browser for this editor and GitHub. <a href="https://github.com/login" target="_blank" rel="noopener">Sign in to GitHub</a> as <strong>mehtadhruvl568-lgtm</strong>.</p>
     <p id="conflict" role="status" hidden></p>
     <ol>
-      <li><strong>Download your update</strong><p>Save the file as <b>cv.json</b>. If your browser adds a number, remove it from the filename. Hidden sections stay in this browser.</p>
-        <button class="primary" id="download">Download cv.json</button>
+      <li>
+        <strong>Copy the update</strong>
+        <p>The editor prepares everything for you. Hidden sections stay in this browser.</p>
+        <button type="button" id="copy" class="primary">Copy CV update</button>
+        <span id="copyStatus" role="status"></span>
+        <div id="manual" hidden>
+          <label for="prepared">Copy this entire selection using Ctrl+C or your device’s Copy command.</label>
+          <textarea readonly id="prepared" rows="3" spellcheck="false"></textarea>
+        </div>
       </li>
-      <li><strong>Upload it to GitHub</strong><p>Sign in, choose the file you just saved, then select <b>Commit changes</b> on the main branch. GitHub Pages will rebuild your CV.</p>
-        <a class="button" href="https://github.com/mehtadhruvl568-lgtm/Dhruv-ev-project.github.io/upload/main/portfolio" id="upload" target="_blank" rel="noopener">Open GitHub upload</a>
+      <li>
+        <strong>Paste and save on GitHub</strong>
+        <p>Click inside the existing file, select all its text and paste. On Windows, use <kbd>Ctrl+A</kbd> then <kbd>Ctrl+V</kbd>. Choose <b>Commit changes</b> and confirm on <b>main</b>.</p>
+        <a class="button" href="https://github.com/mehtadhruvl568-lgtm/Dhruv-ev-project.github.io/edit/main/portfolio/cv.json" id="githubEdit" target="_blank" rel="noopener">Open GitHub editor</a>
       </li>
     </ol>
+    <details class="alternatives">
+      <summary>Backup and file upload</summary>
+      <p>Save your public entries as <b>cv.json</b>. You can open this backup later or upload it in the portfolio folder.</p>
+      <button type="button" id="download">Download cv.json</button>
+      <a href="https://github.com/mehtadhruvl568-lgtm/Dhruv-ev-project.github.io/upload/main/portfolio" target="_blank" rel="noopener">Upload file</a>
+      <p>If GitHub shows “Uploads are disabled”, check your signed-in account in that browser and use the copy-and-paste steps above.</p>
+    </details>
     <div class="check"><button id="check">Check live CV</button><span id="checkResult" role="status"></span></div>
   </dialog>
   <noscript>Enable JavaScript to open the editor.</noscript>
