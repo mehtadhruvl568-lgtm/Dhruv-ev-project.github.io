@@ -14,13 +14,13 @@
     }
   ],
   "design": {
-    "theme": "paper",
-    "accent": "#843c37",
+    "theme": "ocean",
+    "accent": "#145dac",
     "font": "serif",
-    "layout": "split",
+    "layout": "single",
     "spacing": "regular",
-    "size": "regular",
-    "shape": "square"
+    "size": "small",
+    "shape": "circle"
   },
   "sections": [
     {
@@ -29,9 +29,9 @@
       "style": "entries",
       "items": [
         {
-          "date": "2028–2030 · ",
+          "date": "2028–2030",
           "title": "Indian Institute of Technology Bombay",
-          "text": "Master of Technology (M.Tech)"
+          "text": "Master of Technology (M.Tech) CSE"
         },
         {
           "title": "Institute of Engineering & Management, Kolkata",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "title": "Selected projects",
+      "title": " projects made with AI",
       "column": "main",
       "style": "entries",
       "items": [
