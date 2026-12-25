@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ElectroRoute • EV budget calculations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#163747;font:15px/1.52 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}header,main,footer{max-width:1100px;margin:auto;padding:20px 27px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c5d5d1;gap:12px}header strong{font-size:19px;letter-spacing:-.7px}header span,a{color:#006b63}a{text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font:700 clamp(27px,4.5vw,42px)/1.12 Georgia,serif;margin:6px 0 12px}h2{font-size:31px}h3{font-size:16px;margin:0 0 8px}small,p{color:#46616c}small{font-size:13px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#006960;text-transform:uppercase}p{max-width:87ch}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c5d5d1;border-radius:7px;padding:8px 12px}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{background:#ebf4f1}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e5ab42}input{width:100px;text-align:right;font-weight:650;color:#075793;background:#f7fafb;padding:7px}input:invalid{border-color:#bd5434}select{max-width:100%}button.fill{background:#006960;color:white;border-color:#006960}.actions{display:flex;gap:7px;flex-wrap:wrap}section{margin:12px 0 44px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:18px}.panel{border:1px solid #d5dfdd;border-radius:14px;background:white;padding:20px}.numbers{background:#103342;display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;color:white;padding:18px 0;margin-top:21px;gap:12px 0}.numbers div{padding:0 19px;border-left:1px solid #52717a}.numbers div:first-child{border:none}.numbers b{display:block;font-size:24px;line-height:1.3}.numbers small{color:#d6ede9;display:block}.numbers div:first-child b{color:#ffcf75}.inputrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #e6eeec;padding:6px 0}.inputrow:last-child{border:0}.inputrow span{font-size:14px}summary{cursor:pointer;color:#006960;font-weight:650}details{margin-top:14px}details p{margin-top:10px;font-size:14px}.note{padding:14px 16px;border-left:4px solid #007668;background:#dfefea;color:#204b49;margin-top:15px;font-size:14px;border-radius:0 8px 8px 0}.warn{border-color:#be6b00;background:#fff0cf;color:#704407}.results{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.results b{display:block;font-size:18px}.block{display:block;width:100%;margin:10px 0}.table{max-height:430px;overflow:auto;border:1px solid #d1e2de;border-radius:11px;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap;background:white}td,th{padding:10px 11px;border-bottom:1px solid #e0eae6}td:nth-child(2),th:nth-child(2),td:nth-child(3),th:nth-child(3){text-align:left}th{background:#103342;color:#fff;position:sticky;top:0}.yes{background:#e1f3ec}footer{border-top:1px solid #c5d5d1;padding-bottom:36px;font-size:13px}footer a{display:inline-block;margin:5px 17px 0 0}hr{border:none;border-top:1px solid #c5d5d1;margin:36px 0}.rule{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#district,#chosen{width:auto;accent-color:#006960}.small{font-size:14px}.sp{margin-top:14px}.meter{display:flex;height:13px;margin:16px 0 10px;border-radius:4px;overflow:hidden;background:#e5eceb}.meter i{display:block}#mixtext{font-size:13px}.dot{display:inline-block;margin:0 4px 0 9px;width:9px;height:9px;border-radius:2px}.dot:first-child{margin-left:0}
+@media(max-width:760px){main,header,footer{padding:16px}.grid{grid-template-columns:1fr}.numbers,.results{grid-template-columns:1fr 1fr}.numbers div:nth-child(3){border:0}.numbers b{font-size:20px}.panel{padding:16px}.actions button{padding:6px 8px}header{flex-wrap:wrap}}
+@media print{body{background:white;font-size:11px}header,main,footer{padding:8px}button,.actions,details{display:none}.panel{padding:8px}h1,h2{font-size:20px}.numbers b{font-size:15px}.inputrow{padding:1px}.inputrow span,small,input,select,p,.note{font-size:11px}input,select{padding:2px}.table{max-height:none;overflow:visible}td,th{padding:5px;font-size:9px}th{position:static}.numbers{print-color-adjust:exact}.results b{font-size:14px}section+section{break-before:page}tr{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}.numbers{grid-template-columns:repeat(4,1fr)}.results{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><strong>Electro<span>Route</span> &nbsp;<small>West Bengal</small></strong><div class="actions"><button id="reset">Reset examples</button><button class="fill" id="print">Print / Save PDF</button></div></header>
+<main>
+<section><div class="eyebrow">01 &nbsp;/&nbsp; Worked estimate • pages 6–8</div><h1>What will one station cost?</h1>
+<p>Test one 60 kW DC charger on a leased bay. Blue numbers are editable. Only the starting equipment figure uses a published benchmark. Replace the allowances with your quotes. Changes stay in this tab until you close it.</p>
+<div class="numbers" id="cash" aria-live="polite"></div>
+<div class="grid">
+<div class="panel"><h3>Opening costs · ₹ lakh</h3><small>Enter gross amounts. Count tax and installation only once.</small><div id="cap"></div>
+<div id="mix" class="meter"></div><div id="mixtext"></div></div>
+<div class="panel"><h3>Operations · one connector</h3><small>Test customer usage and running costs separately.</small><div id="op"></div></div>
+</div>
+<div class="panel sp"><h3>Can this site cover its operating costs?</h3><div class="results" id="returns"></div><div id="check" class="note"></div>
+<details><summary>See calculations and evidence limits</summary><p id="math"></p>
+<p>Power is the average delivered during charging. Daily capacity is the number of complete visits that fit in available hours including changeovers. Start with 90% availability and five minutes of changeover time per visit. Operating surplus uses the lower of requested and physically feasible visits.</p>
+<p>Assume 365 days, no subsidy, no land purchase and no loan. Simple returns exclude income tax, depreciation, replacement and financing. The ₹3.40 lakh example uses the Ministry’s 60 kW equipment reference including GST. The initial ₹5.60 grid rate mixes 80% at ₹5.50 and 20% at ₹6.00 from a historical WBSEDCL order. Confirm rates and allowed customer charges for your premises. The cost breakdown is independent of the app's synthetic site prices.</p></details>
+</div></section>
+<section><hr><div class="eyebrow">02 &nbsp;/&nbsp; West Bengal scenario • pages 2–4</div><h2>Which proposals fit the budget?</h2>
+<p>Recalculate the allocation using ElectroRoute’s geographic demand and optimizer. The default is ₹250 lakh, with a maximum of one proposal per district. Changing the worked estimate above has no effect here.</p>
+<div class="numbers" id="totals" aria-live="polite"></div>
+<div class="grid"><div class="panel"><h3>Statewide assumptions</h3><div id="assume"></div><label class="inputrow"><span>At most one per district</span><input type="checkbox" checked id="district"></label>
+<small>The bandwidth stays at 500 metres. A price increase rounds adjusted costs up to whole lakh rupees. Reference ranks remain as in the original 7% case.</small></div>
+<div class="panel"><h3>Trace a proposed site's cost</h3><label><small>Town or locality</small><select class="block" id="town"></select></label><div id="trace"></div></div></div>
+<div class="rule sp"><h3>Candidate costs · synthetic</h3><label class="small"><input type="checkbox" id="chosen"> Show selected only</label></div>
+<div class="table"><table><thead><tr><th>Ref. rank</th><th>Town</th><th>District</th><th>Base ₹ L</th><th>Scale</th><th>Original ₹ L</th><th>Adjusted ₹ L</th><th>Visits/day</th><th>Selected</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<div class="note">An allocation is a planning result. No parcel, charger, utility capacity or grant has been verified. “Selected” means the proposal fits this modeled portfolio. Daily visits are simulated sessions.</div></section>
+</main><footer><strong>Sources &nbsp; / &nbsp; 25 December 2026</strong><br><span id="links"></span><p class="sp">ElectroRoute • Dhruv Mehta • Offline companion to the EV setup budget report. No sign-in or external service is needed for the calculations. Open a source link to view the corresponding document online.</p> <p>© 2026 Dhruv Mehta · ElectroRoute</p></footer>
+<script>
+// District, Bengali name, Hindi alias, alternative English spelling, then three illustrative town anchors.
+// Tuples give name, approximate latitude, longitude, scenario traffic scale, voice aliases. First two town aliases are Bengali and Hindi display names.
+const Districts=[
+["Alipurduar","আলিপুরদুয়ার","अलीपुरद्वार","alipur duar",["Alipurduar",26.49,89.53,66,"আলিপুরদুয়ার|अलीपुरद्वार"],["Falakata",26.52,89.2,49,"ফালাকাটা|फालाकाटा"],["Jaigaon",26.844,89.38,61,"জয়গাঁ|जयगांव|জয়গাঁও"]],
+["Bankura","বাঁকুড়া","बांकुड़ा","bankooda",["Bankura",23.234,87.07,69,"বাঁকুড়া|बांकुड़ा"],["Bishnupur",23.075,87.32,56,"বিষ্ণুপুর|बिष्णुपुर|विष्णुपुर"],["Khatra",22.976,86.855,44,"খাতড়া|खातड़ा"]],
+["Birbhum","বীরভূম","बीरभूम","birbhoom",["Suri",23.904,87.524,60,"সিউড়ি|सिउड़ी|सूरी|siuri"],["Bolpur",23.67,87.687,72,"বোলপুর|बोलपुर|শান্তিনিকেতন|shantiniketan"],["Rampurhat",24.176,87.784,61,"রামপুরহাট|रामपुरहाट"]],
+["Cooch Behar","কোচবিহার","कूच बिहार","cooch bihar|koch bihar|coochbehar|কোচ বিহার",["Cooch Behar",26.324,89.45,72,"কোচবিহার|कूच बिहार|কোচ বিহার"],["Dinhata",26.134,89.468,42,"দিনহাটা|दिनहाटा"],["Mathabhanga",26.34,89.213,48,"মাথাভাঙ্গা|माथाभांगा|মাথাভাঙা"]],
+["Dakshin Dinajpur","দক্ষিণ দিনাজপুর","दक्षिण दिनाजपुर","south dinajpur",["Balurghat",25.237,88.784,60,"বালুরঘাট|बालुरघाट"],["Gangarampur",25.403,88.528,48,"গঙ্গারামপুর|गंगारामपुर"],["Buniadpur",25.395,88.388,44,"বুনিয়াদপুর|बुनियादपुर"]],
+["Darjeeling","দার্জিলিং","दार्जिलिंग","darjiling|darjeeling district",["Darjeeling",27.04,88.263,74,"দার্জিলিং|दार्जिलिंग"],["Siliguri",26.717,88.419,107,"শিলিগুড়ি|सिलीगुड़ी|শিলিগুড়ী|सिलिगुड़ी|shiliguri|siligudi"],["Kurseong",26.882,88.28,48,"কার্শিয়াং|कर्सियांग|কার্শিয়াঙ"]],
+["Hooghly","হুগলি","हुगली","hugli|hooghly district",["Chinsurah",22.9,88.39,73,"চুঁচুড়া|चुचुड़ा|চুচুড়া|chuchura"],["Serampore",22.75,88.34,88,"শ্রীরামপুর|श्रीरामपुर|srirampur"],["Arambagh",22.88,87.79,55,"আরামবাগ|आरामबाग"]],
+["Howrah","হাওড়া","हावड़ा","haora|hawrah",["Howrah",22.588,88.332,112,"হাওড়া|हावड़ा"],["Uluberia",22.475,88.11,64,"উলুবেড়িয়া|उलुबेरिया"],["Domjur",22.637,88.22,58,"ডোমজুড়|डोमजूर"]],
+["Jalpaiguri","জলপাইগুড়ি","जलपाईगुड़ी","jalpaigudi",["Jalpaiguri",26.525,88.72,79,"জলপাইগুড়ি|जलपाईगुड़ी"],["Dhupguri",26.588,89.007,54,"ধূপগুড়ি|धूपगुड़ी"],["Malbazar",26.875,88.75,58,"মালবাজার|मालबाजार|মাল বাজার|mal bazar"]],
+["Jhargram","ঝাড়গ্রাম","झाड़ग्राम","jhar gram",["Jhargram",22.455,86.996,57,"ঝাড়গ্রাম|झाड़ग्राम"],["Gopiballavpur",22.21,86.895,44,"গোপীবল্লভপুর|गोपीबल्लभपुर"],["Belpahari",22.646,86.77,36,"বেলপাহাড়ি|बेलपहाड़ी"]],
+["Kalimpong","কালিম্পং","कालिम्पोंग","kalimpong district|কালিম্পঙ",["Kalimpong",27.066,88.476,56,"কালিম্পং|कालिम्पोंग|কালিম্পঙ"],["Lava",27.087,88.662,40,"লাভা|लावा"],["Gorubathan",26.97,88.703,35,"গরুবাথান|गोरुबथान|গোরুবাথান"]],
+["Kolkata","কলকাতা","कोलकाता","calcutta|kolkata district|kolkata city|কলকাতা জেলা|কলকাতা শহর|কলকাত্তা|कलकत्ता",["Esplanade",22.564,88.352,116,"ধর্মতলা|धर्मतला|एस्प्लेनेड|esplanade kolkata|এসপ্ল্যানেড"],["Behala",22.495,88.312,97,"বেহালা|बेहाला"],["Park Circus",22.542,88.368,108,"পার্ক সার্কাস|पार्क सर्कस"]],
+["Malda","মালদা","मालदा","maldah|মালদহ",["Malda",25.01,88.14,84,"মালদা|मालदा|মালদহ|english bazar"],["Chanchal",25.39,87.99,47,"চাঁচল|चांचल"],["Gazole",25.22,88.19,55,"গাজোল|गाजोल"]],
+["Murshidabad","মুর্শিদাবাদ","मुर्शिदाबाद","murshidabad district",["Berhampore",24.1,88.25,84,"বহরমপুর|बहरामपुर|baharampur"],["Farakka",24.81,87.93,67,"ফারাক্কা|फरक्का"],["Jangipur",24.47,88.07,55,"জঙ্গিপুর|जंगीपुर"]],
+["Nadia","নদিয়া","नदिया","nadiya",["Krishnanagar",23.403,88.49,77,"কৃষ্ণনগর|कृष्णनगर|krishnagar"],["Kalyani",22.975,88.434,75,"কল্যাণী|कल्याणी"],["Ranaghat",23.177,88.57,65,"রানাঘাট|रानाघाट"]],
+["North 24 Parganas","উত্তর ২৪ পরগনা","उत्तर 24 परगना","north twenty four parganas|north 24 parganas district|north 24|উত্তর চব্বিশ পরগনা|उत्तर चौबीस परगना",["Salt Lake",22.576,88.433,118,"সল্টলেক|सॉल्ट लेक|বিধাননগর|साल्ट लेक|बिधाननगर|sector v|sector 5|saltlake|bidhan nagar|bidhannagar|সল্ট লেক"],["Barasat",22.722,88.478,78,"বারাসাত|बारासात"],["Barrackpore",22.766,88.37,86,"ব্যারাকপুর|बैरकपुर|বারাকপুর"]],
+["Paschim Bardhaman","পশ্চিম বর্ধমান","पश्चिम बर्धमान","west burdwan|paschim burdwan|west bardhaman",["Asansol",23.685,86.98,94,"আসানসোল|आसनसोल"],["Durgapur",23.537,87.307,103,"দুর্গাপুর|दुर्गापुर"],["Raniganj",23.616,87.12,64,"রানিগঞ্জ|रानीगंज|রানীগঞ্জ"]],
+["Paschim Medinipur","পশ্চিম মেদিনীপুর","पश्चिम मेदिनीपुर","west midnapore|paschim midnapore|west medinipur",["Medinipur",22.428,87.32,72,"মেদিনীপুর|मेदिनीपुर|midnapore"],["Kharagpur",22.345,87.235,93,"খড়গপুর|खड़गपुर"],["Ghatal",22.66,87.73,49,"ঘাটাল|घाटाल"]],
+["Purba Bardhaman","পূর্ব বর্ধমান","पूर्व बर्धमान","east burdwan|purba burdwan|east bardhaman",["Bardhaman",23.23,87.86,84,"বর্ধমান|बर्धमान|बर्दवान|burdwan"],["Katwa",23.647,88.13,52,"কাটোয়া|कटवा"],["Kalna",23.22,88.36,53,"কালনা|कालना"]],
+["Purba Medinipur","পূর্ব মেদিনীপুর","पूर्व मेदिनीपुर","east midnapore|purba midnapore|east medinipur",["Tamluk",22.303,87.926,64,"তমলুক|तमलुक"],["Haldia",22.066,88.069,83,"হলদিয়া|हल्दिया"],["Digha",21.627,87.51,74,"দিঘা|दीघा|দীঘা"]],
+["Purulia","পুরুলিয়া","पुरुलिया","puruliya",["Purulia",23.333,86.365,66,"পুরুলিয়া|पुरुलिया"],["Raghunathpur",23.538,86.673,47,"রঘুনাথপুর|रघुनाथपुर"],["Jhalda",23.365,85.974,38,"ঝালদা|झालदा"]],
+["South 24 Parganas","দক্ষিণ ২৪ পরগনা","दक्षिण 24 परगना","south twenty four parganas|south 24 parganas district|south 24|দক্ষিণ চব্বিশ পরগনা|दक्षिण चौबीस परगना",["Baruipur",22.36,88.434,74,"বারুইপুর|बारुईपुर"],["Diamond Harbour",22.19,88.19,66,"ডায়মন্ড হারবার|डायमंड हार्बर|diamond harbor"],["Kakdwip",21.88,88.18,56,"কাকদ্বীপ|काकद्वीप"]],
+["Uttar Dinajpur","উত্তর দিনাজপুর","उत्तर दिनाजपुर","north dinajpur",["Raiganj",25.62,88.13,70,"রায়গঞ্জ|रायगंज"],["Islampur",26.27,88.2,56,"ইসলামপুর|इस्लामपुर"],["Dalkhola",25.88,87.84,60,"ডালখোলা|डालखोला"]]
+];
+
+/* Reproducible scenario model. All engineering inputs are assumptions. */
+const Bengal=(()=>{
+'use strict';
+const rad=Math.PI/180, round=Math.round;
+function km(a,b){
+ const h=Math.sin((a.lat-b.lat)*rad/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((a.lng-b.lng)*rad/2)**2;
+ return 12742*Math.asin(Math.sqrt(Math.min(1,h)));
+}
+function random(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+const rand=random(32547), between=(a,b)=>round(a+(b-a)*rand());
+const base=Districts.flatMap(([district,bn,hi,aliases,...towns],d)=>towns.map(([name,lat,lng,scale,alias=''],j)=>{
+ const id=1001+3*d+j, c={id,name,lat,lng,district,bn,hi,aliases,alias};
+ const sensors=Array.from({length:12},()=>{
+   const dir=rand()*Math.PI*2, r=rand()*0.94+0.06;
+   const point={lat:lat+r*Math.sin(dir)/111.2,lng:lng+r*Math.cos(dir)/(111.2*Math.cos(lat*rad)),flow:round(scale*between(7,21))};
+   return {...point,distance:km(c,point)};
+ });
+ return {...c,sensors,grid:between(48,99),parking:between(43,98),land:between(40,95),zoning:between(52,99),
+    cost:between(12,23)+round(scale/11),capacity:between(42,86)};
+}));
+const factors={'Traffic':12,'EV demand':24,'Grid':15,'Parking':10,'Land access':8,'Zoning':8,'Capital cost':12,'Return':11};
+function rank(ev=7,sigma=500){
+ return base.map(s=>{
+   const traffic=s.sensors.reduce((v,p)=>v+p.flow*Math.exp(-0.5*(p.distance*1000/sigma)**2),0);
+   const demand=traffic*ev/100*0.082, served=Math.min(round(demand),s.capacity);
+   const roi=100*(served*365*65-300000)/(s.cost*100000);
+   const values=[traffic/11500,demand/80,s.grid/100,s.parking/100,s.land/100,s.zoning/100,(36-s.cost)/21,(roi+10)/65];
+   const parts=Object.entries(factors).map(([label,weight],i)=>({label,weight,points:Math.max(0,Math.min(values[i],1))*weight}));
+   const score=parts.reduce((sum,p)=>sum+p.points,0);
+   return {...s,traffic:round(traffic),demand,served,roi,score,parts};
+ }).sort((a,b)=>b.score-a.score||a.id-b.id).map((s,i)=>({...s,rank:i+1}));
+}
+// Multiple-choice knapsack. A group is a district, or a singleton when unrestricted.
+// Each row reads only its immutable predecessor, so a group can contribute at most one site.
+function optimize(sites,budget,spread=true,blocked=[]){
+ if(!Number.isInteger(budget)||budget<0||budget>3000)throw Error('Budget must be between 0 and 3000 lakh.');
+ const groups=new Map();
+ for(const s of sites){
+   if(blocked.includes(s.id))continue;
+   const key=spread?s.district:s.id;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(s);
+ }
+ let prev=Array(budget+1).fill({value:0,cost:0,sites:[]});
+ for(const choices of groups.values()){
+   const row=prev.slice();
+   for(const s of choices)for(let b=s.cost;b<=budget;b++){
+     const old=prev[b-s.cost], v=old.value+s.served,cost=old.cost+s.cost;
+     if(v>row[b].value||(v===row[b].value&&cost<row[b].cost)){
+       row[b]={value:v,cost,sites:[...old.sites,s]};
+     }
+   }
+   prev=row;
+ }
+ const result=prev[budget];
+ return {...result,sites:result.sites.slice().sort((a,b)=>a.rank-b.rank),districts:new Set(result.sites.map(s=>s.district)).size};
+}
+return {rank,optimize};})();
+const sourceUrls=["https://github.com/mehtadhruvl568-lgtm/Dhruv-ev-project.github.io/blob/61422b19523fd4903dd55be9de0d4a7b67ec1af9/bengal/index.html", "https://kolkatapolice.gov.in/wp-content/uploads/2026/01/NIT06.pdf#page=3", "https://pmedrive.heavyindustries.gov.in/docs/policy_document/FAQs-Operational%20Guidelines%20for%20EV%20PCS%20under%20PM%20E-DRIVE.pdf#page=2", "https://pmedrive.heavyindustries.gov.in/docs/policy_document/EV%20PCS%20operational%20guidelines_F.pdf#page=5", "https://wberc.gov.in/sites/default/files/TP_98_0.pdf#page=17", "https://wbsedcl.in/irj/go/km/docs/internet/new_website/EV.html", "https://www.powermin.gov.in/static/uploads/2025/07/0778e46ab2a12de26bf3d9f2239db9c1.pdf#page=7", "https://mehtadhruvl568-lgtm.github.io/Dhruv-ev-project.github.io/bengal/"];
+const costRecords=[{"id": 1036, "rank": 1, "name": "Park Circus", "district": "Kolkata", "cost": 24, "base": 14, "scale": 108}, {"id": 1022, "rank": 2, "name": "Howrah", "district": "Howrah", "cost": 22, "base": 12, "scale": 112}, {"id": 1053, "rank": 3, "name": "Kharagpur", "district": "Paschim Medinipur", "cost": 20, "base": 12, "scale": 93}, {"id": 1040, "rank": 4, "name": "Berhampore", "district": "Murshidabad", "cost": 21, "base": 13, "scale": 84}, {"id": 1049, "rank": 5, "name": "Asansol", "district": "Paschim Bardhaman", "cost": 26, "base": 17, "scale": 94}, {"id": 1050, "rank": 6, "name": "Durgapur", "district": "Paschim Bardhaman", "cost": 25, "base": 16, "scale": 103}, {"id": 1046, "rank": 7, "name": "Salt Lake", "district": "North 24 Parganas", "cost": 28, "base": 17, "scale": 118}, {"id": 1064, "rank": 8, "name": "Baruipur", "district": "South 24 Parganas", "cost": 21, "base": 14, "scale": 74}, {"id": 1059, "rank": 9, "name": "Haldia", "district": "Purba Medinipur", "cost": 30, "base": 22, "scale": 83}, {"id": 1025, "rank": 10, "name": "Jalpaiguri", "district": "Jalpaiguri", "cost": 28, "base": 21, "scale": 79}, {"id": 1060, "rank": 11, "name": "Digha", "district": "Purba Medinipur", "cost": 22, "base": 15, "scale": 74}, {"id": 1028, "rank": 12, "name": "Jhargram", "district": "Jhargram", "cost": 20, "base": 15, "scale": 57}, {"id": 1052, "rank": 13, "name": "Medinipur", "district": "Paschim Medinipur", "cost": 25, "base": 18, "scale": 72}, {"id": 1035, "rank": 14, "name": "Behala", "district": "Kolkata", "cost": 23, "base": 14, "scale": 97}, {"id": 1017, "rank": 15, "name": "Siliguri", "district": "Darjeeling", "cost": 33, "base": 23, "scale": 107}, {"id": 1034, "rank": 16, "name": "Esplanade", "district": "Kolkata", "cost": 24, "base": 13, "scale": 116}, {"id": 1066, "rank": 17, "name": "Kakdwip", "district": "South 24 Parganas", "cost": 19, "base": 14, "scale": 56}, {"id": 1037, "rank": 18, "name": "Malda", "district": "Malda", "cost": 29, "base": 21, "scale": 84}, {"id": 1020, "rank": 19, "name": "Serampore", "district": "Hooghly", "cost": 25, "base": 17, "scale": 88}, {"id": 1041, "rank": 20, "name": "Farakka", "district": "Murshidabad", "cost": 18, "base": 12, "scale": 67}, {"id": 1051, "rank": 21, "name": "Raniganj", "district": "Paschim Bardhaman", "cost": 25, "base": 19, "scale": 64}, {"id": 1048, "rank": 22, "name": "Barrackpore", "district": "North 24 Parganas", "cost": 24, "base": 16, "scale": 86}, {"id": 1044, "rank": 23, "name": "Kalyani", "district": "Nadia", "cost": 20, "base": 13, "scale": 75}, {"id": 1003, "rank": 24, "name": "Jaigaon", "district": "Alipurduar", "cost": 21, "base": 15, "scale": 61}, {"id": 1013, "rank": 25, "name": "Balurghat", "district": "Dakshin Dinajpur", "cost": 24, "base": 19, "scale": 60}, {"id": 1019, "rank": 26, "name": "Chinsurah", "district": "Hooghly", "cost": 19, "base": 12, "scale": 73}, {"id": 1061, "rank": 27, "name": "Purulia", "district": "Purulia", "cost": 19, "base": 13, "scale": 66}, {"id": 1010, "rank": 28, "name": "Cooch Behar", "district": "Cooch Behar", "cost": 21, "base": 14, "scale": 72}, {"id": 1047, "rank": 29, "name": "Barasat", "district": "North 24 Parganas", "cost": 27, "base": 20, "scale": 78}, {"id": 1024, "rank": 30, "name": "Domjur", "district": "Howrah", "cost": 26, "base": 21, "scale": 58}, {"id": 1031, "rank": 31, "name": "Kalimpong", "district": "Kalimpong", "cost": 18, "base": 13, "scale": 56}, {"id": 1043, "rank": 32, "name": "Krishnanagar", "district": "Nadia", "cost": 21, "base": 14, "scale": 77}, {"id": 1016, "rank": 33, "name": "Darjeeling", "district": "Darjeeling", "cost": 28, "base": 21, "scale": 74}, {"id": 1026, "rank": 34, "name": "Dhupguri", "district": "Jalpaiguri", "cost": 25, "base": 20, "scale": 54}, {"id": 1055, "rank": 35, "name": "Bardhaman", "district": "Purba Bardhaman", "cost": 28, "base": 20, "scale": 84}, {"id": 1009, "rank": 36, "name": "Rampurhat", "district": "Birbhum", "cost": 28, "base": 22, "scale": 61}, {"id": 1014, "rank": 37, "name": "Gangarampur", "district": "Dakshin Dinajpur", "cost": 23, "base": 19, "scale": 48}, {"id": 1007, "rank": 38, "name": "Suri", "district": "Birbhum", "cost": 20, "base": 15, "scale": 60}, {"id": 1057, "rank": 39, "name": "Kalna", "district": "Purba Bardhaman", "cost": 26, "base": 21, "scale": 53}, {"id": 1005, "rank": 40, "name": "Bishnupur", "district": "Bankura", "cost": 18, "base": 13, "scale": 56}, {"id": 1039, "rank": 41, "name": "Gazole", "district": "Malda", "cost": 26, "base": 21, "scale": 55}, {"id": 1058, "rank": 42, "name": "Tamluk", "district": "Purba Medinipur", "cost": 20, "base": 14, "scale": 64}, {"id": 1056, "rank": 43, "name": "Katwa", "district": "Purba Bardhaman", "cost": 20, "base": 15, "scale": 52}, {"id": 1023, "rank": 44, "name": "Uluberia", "district": "Howrah", "cost": 27, "base": 21, "scale": 64}, {"id": 1021, "rank": 45, "name": "Arambagh", "district": "Hooghly", "cost": 26, "base": 21, "scale": 55}, {"id": 1062, "rank": 46, "name": "Raghunathpur", "district": "Purulia", "cost": 18, "base": 14, "scale": 47}, {"id": 1065, "rank": 47, "name": "Diamond Harbour", "district": "South 24 Parganas", "cost": 27, "base": 21, "scale": 66}, {"id": 1004, "rank": 48, "name": "Bankura", "district": "Bankura", "cost": 24, "base": 18, "scale": 69}, {"id": 1067, "rank": 49, "name": "Raiganj", "district": "Uttar Dinajpur", "cost": 28, "base": 22, "scale": 70}, {"id": 1008, "rank": 50, "name": "Bolpur", "district": "Birbhum", "cost": 26, "base": 19, "scale": 72}, {"id": 1068, "rank": 51, "name": "Islampur", "district": "Uttar Dinajpur", "cost": 24, "base": 19, "scale": 56}, {"id": 1045, "rank": 52, "name": "Ranaghat", "district": "Nadia", "cost": 27, "base": 21, "scale": 65}, {"id": 1002, "rank": 53, "name": "Falakata", "district": "Alipurduar", "cost": 17, "base": 13, "scale": 49}, {"id": 1038, "rank": 54, "name": "Chanchal", "district": "Malda", "cost": 25, "base": 21, "scale": 47}, {"id": 1069, "rank": 55, "name": "Dalkhola", "district": "Uttar Dinajpur", "cost": 21, "base": 16, "scale": 60}, {"id": 1006, "rank": 56, "name": "Khatra", "district": "Bankura", "cost": 17, "base": 13, "scale": 44}, {"id": 1027, "rank": 57, "name": "Malbazar", "district": "Jalpaiguri", "cost": 27, "base": 22, "scale": 58}, {"id": 1030, "rank": 58, "name": "Belpahari", "district": "Jhargram", "cost": 20, "base": 17, "scale": 36}, {"id": 1018, "rank": 59, "name": "Kurseong", "district": "Darjeeling", "cost": 25, "base": 21, "scale": 48}, {"id": 1015, "rank": 60, "name": "Buniadpur", "district": "Dakshin Dinajpur", "cost": 18, "base": 14, "scale": 44}, {"id": 1001, "rank": 61, "name": "Alipurduar", "district": "Alipurduar", "cost": 28, "base": 22, "scale": 66}, {"id": 1042, "rank": 62, "name": "Jangipur", "district": "Murshidabad", "cost": 28, "base": 23, "scale": 55}, {"id": 1032, "rank": 63, "name": "Lava", "district": "Kalimpong", "cost": 18, "base": 14, "scale": 40}, {"id": 1029, "rank": 64, "name": "Gopiballavpur", "district": "Jhargram", "cost": 26, "base": 22, "scale": 44}, {"id": 1033, "rank": 65, "name": "Gorubathan", "district": "Kalimpong", "cost": 21, "base": 18, "scale": 35}, {"id": 1012, "rank": 66, "name": "Mathabhanga", "district": "Cooch Behar", "cost": 27, "base": 23, "scale": 48}, {"id": 1054, "rank": 67, "name": "Ghatal", "district": "Paschim Medinipur", "cost": 24, "base": 20, "scale": 49}, {"id": 1063, "rank": 68, "name": "Jhalda", "district": "Purulia", "cost": 22, "base": 19, "scale": 38}, {"id": 1011, "rank": 69, "name": "Dinhata", "district": "Cooch Behar", "cost": 23, "base": 19, "scale": 42}];
+const $=id=>document.getElementById(id);
+const fmt=(n,k=2)=>n.toLocaleString('en-IN',{minimumFractionDigits:k,maximumFractionDigits:k}), L=v=>'₹'+fmt(v)+' L', Rs=v=>'₹'+fmt(v);
+const defs={
+ cap:[['charger','Charger hardware',3.4,.01,10000],['grid','Utility works, excluding deposits',4,0,10000],['wire','On-site electrical work',1.3,0,10000],['bay','Civil works and protection',1.2,0,10000],['setup','Freight, tests and handover',.5,0,10000],['cms','Software setup',.2,0,10000],['risk','Contingency (%)',10,0,100],['dep','Refundable deposits',.5,0,10000],['buffer','Reserve in months of fixed costs',3,0,120]],
+ op:[['sessions','Requested sessions per day',20,0,2000,1],['energy','kWh delivered per session',15,.1,1000],['kw','Average delivered power (kW)',35,.1,60],['up','Charger availability (%)',90,0,100],['turn','Minutes between visits',5,0,180],['price','Sales before tax (₹/kWh)',12,0,1000],['rate','Grid energy (₹/kWh)',5.6,0,1000],['eff','Efficiency (%)',92,.1,100],['other','Other variable cost (₹/visit)',8,0,10000],['fixed','Annual fixed costs (₹ lakh)',3,0,10000]],
+ assume:[['limit','Spending limit (₹ lakh)',250,10,2000,1],['ev','Assumed EV share (%)',7,1,25,.1],['shock','Cost increase (%)',0,0,100,1]]
+};
+function read(...groups){
+ const x={};for(const g of groups)for(const [id,label,n,min,max,step] of defs[g]){
+  const el=$(id);if(el.value===''||!el.validity.valid||!Number.isFinite(+el.value))return label+' must be between '+min+' and '+max+(step?' in steps of '+step:'')+'.';
+  x[id]=+el.value
+ }return x
+}
+function results(id,items){$(id).innerHTML=items.map(([label,v])=>'<div><b>'+v+'</b><small>'+label+'</small></div>').join('')}
+function calc(x){
+ const direct=x.charger+x.grid+x.wire+x.bay+x.setup+x.cms, extra=direct*x.risk/100, installed=direct+extra,reserve=x.fixed*x.buffer/12;
+ const margin=x.energy*x.price-x.energy*x.rate/(x.eff/100)-x.other, capacity=Math.floor((24*x.up/100)/(x.energy/x.kw+x.turn/60)+1e-9),served=Math.min(x.sessions,capacity);
+ const year=(served*365*margin)/100000-x.fixed,be=margin>0?x.fixed*100000/(365*margin):null;
+ return {direct,extra,installed,reserve,cash:installed+reserve+x.dep,margin,capacity,served,year,be,roi:year/installed*100,pay:year>0?installed/year:null}
+}
+function single(){
+ const x=read('cap','op');if(typeof x==='string'){
+  results('cash',[['Check highlighted input','Incomplete']]);for(let k of ['returns','mix','math','mixtext'])$(k).innerHTML='';$('check').textContent=x;$('check').className='note warn';return
+ }
+ const a=calc(x);
+ results('cash',[['Cash needed to open',L(a.cash)],['Installed capital',L(a.installed)],['Annual surplus',L(a.year)],['Simple payback',a.pay===null?'None':fmt(a.pay)+' yr']]);
+ results('returns',[['Contribution per session',Rs(a.margin)],['Physical limit per day',fmt(a.capacity,0)],['Sessions used per day',fmt(a.served,0)],['Daily operating break-even',a.be===null?'No positive margin':fmt(a.be)],['Simple annual ROI',fmt(a.roi)+'%'],['Opening reserve',L(a.reserve)]]);
+ const pieces=[['Charger',x.charger,'#147e73'],['Utility',x.grid,'#255373'],['Site work and setup',x.wire+x.bay+x.setup+x.cms,'#e5ad3e'],['Contingency',a.extra,'#897ba1']];
+ $('mix').innerHTML=pieces.map(([n,v,c])=>'<i style="background:'+c+';width:'+v/a.installed*100+'%"></i>').join('');
+ $('mixtext').innerHTML=pieces.map(([n,v,c])=>'<span class="dot" style="background:'+c+'"></span>'+n+' '+L(v)).join(' ');
+ $('math').textContent='Direct costs '+L(a.direct)+' + contingency '+L(a.extra)+' + deposits '+L(x.dep)+' + reserve '+L(a.reserve)+' = '+L(a.cash)+'. Per visit, sales '+Rs(x.energy*x.price)+' less electricity '+Rs(x.energy*x.rate/(x.eff/100))+' and other costs '+Rs(x.other)+' leave '+Rs(a.margin)+'. Annual surplus uses unrounded values. ROI and payback use installed capital.';
+ $('check').className='note'+(a.served<x.sessions||a.year<=0?' warn':'');
+ $('check').textContent=(a.served<x.sessions?'Only '+a.capacity+' complete sessions fit. Financial results use this lower number. ':'')+(a.be===null?'The contribution is zero or negative. Extra sales cannot generate a positive operating surplus.':a.be>a.capacity?'This charger cannot reach operating break-even under these inputs.':(a.year<0?'The station loses money at this usage. ':'')+'Covering fixed costs takes '+Math.ceil(a.be)+' whole sessions per day. Recovering the initial capital takes additional earnings.');
+}
+function plan(x,spread){
+ const sites=Bengal.rank(x.ev,500).map(t=>({...t,cost:Math.ceil(t.cost*(100+x.shock)/100)}));
+ const z=Bengal.optimize(sites,x.limit,spread);
+ return {z,ids:new Set(z.sites.map(t=>t.id)),byId:new Map(sites.map(t=>[t.id,t]))}
+}
+function multi(){
+ const x=read('assume');if(typeof x==='string'){results('totals',[['Check highlighted input','Incomplete']]);$('trace').textContent=x;$('ledger').innerHTML='';return}
+ const {z,ids,byId}=plan(x,$('district').checked);
+ results('totals',[['Modeled daily sessions',fmt(z.value,0)],['Selected sites',z.sites.length],['Districts reached',z.districts],['Capital used','₹'+fmt(z.cost,0)+' L']]);
+ const t=costRecords.find(s=>s.id===+$('town').value), v=byId.get(t.id);
+ $('trace').innerHTML='<b>'+t.district+' · ID '+t.id+'</b><p class="small">Base ₹'+t.base+' L + round('+t.scale+' ÷ 11) = ₹'+t.cost+' L. The base is generated with seed 32547. The town scale is assumed.</p><div class="note">'+(ids.has(t.id)?'Selected':'Outside this plan')+' · ₹'+v.cost+' lakh after adjustment · '+v.served+' sessions/day.</div>';
+ $('ledger').innerHTML=costRecords.filter(s=>!$('chosen').checked||ids.has(s.id)).map(s=>{const v=byId.get(s.id),yes=ids.has(s.id);return '<tr class="'+(yes?'yes':'')+'">'+[s.rank,s.name,s.district,s.base,s.scale,s.cost,v.cost,v.served,yes?'Yes':'No'].map(a=>'<td>'+a+'</td>').join('')+'</tr>'}).join('')
+}
+function init(){
+ for(const [g,items] of Object.entries(defs))$(g).innerHTML=items.map(([id,title,value,min,max,step])=>'<label class="inputrow"><span>'+title+'</span><input required id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+(step||'any')+'" value="'+value+'"></label>').join('');
+ $('links').innerHTML=['Model code','Kolkata Police tender','PM E-DRIVE FAQ','Scheme guidelines','WBSEDCL tariff order','Utility EV page','Ministry of Power','Live planner'].map((n,i)=>'<a rel="noopener noreferrer" target="_blank" href="'+sourceUrls[i]+'">'+n+' ↗</a>').join('');
+ $('town').innerHTML=costRecords.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('');
+ $('town').value='1046';$('district').checked=true;$('chosen').checked=false;
+ single();multi()
+}
+document.addEventListener('input',ev=>{if(ev.target.closest('#op,#cap'))single();else multi()});
+$('reset').onclick=init;$('print').onclick=()=>window.print();init();
+</script></html>
