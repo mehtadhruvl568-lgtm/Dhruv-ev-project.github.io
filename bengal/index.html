@@ -2,6 +2,7 @@
 <html lang="en">
 <head><meta name="portable" content="local">
 <meta charset="utf-8">
+<meta name="electroroute-clerk-key" content="">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101d38">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -120,6 +121,34 @@ header .profileBtn i{background:var(--clay)}
 @media(min-width:437px) and (max-width:509px){.brand b{display:none}}
 @media(max-width:365px){.brand{display:none}.river{order:-1;flex-basis:60px;margin-right:0}}
 @media print{#taxiFollower{display:none!important}}
+
+.accountLead{display:flex;align-items:center;gap:13px;margin-top:19px;padding:16px;background:linear-gradient(120deg,#fbebdc,#fff9ef);border-radius:13px}
+.accountLead>span{font-size:23px;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#fff;color:var(--clay)}
+.accountLead b,.accountLead small{display:block}
+.accountLead small{margin-top:2px}
+.guestEntry,.accountActions{border-top:1px solid #e3e8ee;margin-top:16px;padding-top:6px}
+.accountActions{display:flex;justify-content:space-between}
+.accountActions button{min-height:36px}
+.profileDialog .emailIdentity{background:#e9f7f3;color:#12644e;margin-top:14px;padding:10px 12px;border-radius:9px;font-size:.82rem}
+.profileDialog .primary{background:var(--clay)}
+.profileDialog .primary:hover{background:#872f20}
+.profileDialog .authNotice{color:#535d72;font-size:.91rem}
+.profileDialog .privacy{margin-top:13px}
+#chat .chathead{gap:5px;padding:14px 12px}
+#chat .chathead .tune{width:auto;min-height:32px;padding:2px 7px;gap:4px;color:#8e3624;background:#fffcf3;border:1px solid #ead3bf;font-size:.77rem}
+#chat .chathead .tune svg{width:16px}
+#chat.tuning>:not(.chathead):not(#voicePanel){display:none}
+#voicePanel{overflow:auto;padding:19px 21px;flex:1}
+#voicePanel label{display:block;color:var(--ink);font-size:.84rem;font-weight:700;margin:12px 0 6px}
+#voicePanel select{display:block;width:100%;padding:10px 27px 10px 10px;margin:6px 0;border:1px solid #d6dfe9;border-radius:9px;font-weight:400;text-overflow:ellipsis}
+#voicePanel p{margin:5px 0 10px}
+#voicePanel small{line-height:1.5;font-size:.78rem}
+#voicePanel .voiceButtons{display:flex;gap:9px;margin:16px 0 13px}
+#voicePanel .voiceButtons button{flex:1}
+#voicePanel .voiceButtons .primary{background:var(--clay)}
+#voiceRate{width:100%;margin:3px 0;accent-color:var(--clay)}
+#readRate{float:right;color:var(--clay);font-variant-numeric:tabular-nums}
+@media(max-width:395px){.chathead>div>small{display:none}#chat .chathead .orb{width:32px;height:32px}#chat .chathead .tune svg{display:none}#voicePanel{padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -684,6 +713,7 @@ const txt=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(x,d=0)=>Number(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cash=v=>v>=100?'₹'+fmt(v/100,2)+' Cr':'₹'+fmt(v)+' L';
 const icons={
+ tune:'M4 7h5m4 0h7M4 17h10m4 0h2M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
  play:'M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1Z',export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
  explore:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15',
@@ -935,12 +965,19 @@ const ElectraLanguage=(()=>{
 const Electra=(()=>{
  const panel=$('#chat'), SR=window.SpeechRecognition||window.webkitSpeechRecognition,voice=window.speechSynthesis;
  let listening=null, hands=false, speaking=false, timer, generation=0, audible=!!voice;
- panel.innerHTML='<div class="chathead"><span class="orb"></span><div><h2>Electra</h2><small>Planning assistant</small></div><div class="push"></div>'+button('sound','','volume','plain','Toggle spoken replies')+button('chatclose','','close','plain','Close and stop voice')+'</div>'+
+ panel.innerHTML='<div class="chathead"><span class="orb"></span><div><h2>Electra</h2><small>Planning assistant</small></div><div class="push"></div>'+button('tune','Voice','tune','plain tune','Voice settings')+button('sound','','volume','plain','Toggle spoken replies')+button('chatclose','','close','plain','Close and stop voice')+'</div>'+
+ '<section id="voicePanel" aria-label="Voice settings" hidden><h3>How should Electra sound?</h3><p>Pick a voice for each language, then listen to a short sample.</p>'+
+ '<label>Language<select id="voiceLocale"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label>'+
+ '<label>Speaking voice<select id="speakerChoice"></select></label><small id="voiceStatus" role="status"></small>'+
+ '<label for="voiceRate">Speaking speed <output id="readRate"></output></label><input type="range" id="voiceRate" min="0.75" max="1.25" step="0.01" value="0.96">'+
+ '<div class="row"><small>Slower</small><small>Faster</small></div><div class="voiceButtons"><button type="button" class="light" id="previewVoice" data-action="previewVoice">Preview voice</button><button type="button" class="primary" data-action="voiceDone">Done</button></div>'+
+ '<small>Voice choices depend on your device. Online voices may send text to the browser’s speech provider. Preview does not use the microphone.</small></section>'+
  '<div class="dialogue" role="log"></div><div class="examples"></div>'+
  '<div class="speech"><select id="lang" aria-label="Voice and reply language"><option value="en-IN">English (IN)</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button data-action="talk"></button></div>'+
  '<form id="ask"><input id="question" aria-label="Ask Electra" placeholder="Ask about a site or plan…" maxlength="260" autocomplete="off">'+button('send','','send','primary','Send message')+'</form>'+
  '<small id="privacy">Voice may go online. Type offline. Some replies and unavailable voices fall back to English.</small>';
  function toggle(){
+   $('#previewVoice').textContent=previewing?'Stop preview':'Preview voice';
    panel.querySelector('[data-action="sound"]').innerHTML=icon(audible?'volume':'mute');
    const btn=panel.querySelector('[data-action="talk"]');
    btn.innerHTML=icon(hands?'stop':'mic',18)+(hands?(listening?'Listening…':speaking?'Speaking…':'Stop voice'):'Start voice');
@@ -953,34 +990,143 @@ const Electra=(()=>{
    const box=$('.dialogue');box.append(el);box.scrollTop=box.scrollHeight;
  }
  function welcome(){log('নমস্কার! I’m Electra. I can compare sites, test an outage or find charging stops. What would you like to explore?');presets(ElectraLanguage.prompts('start',$('#lang').value))}
- welcome();toggle();
+
  function halt(){
-   generation++;hands=false;clearTimeout(timer);
+   generation++;hands=false;previewing=false;clearTimeout(watchdog);clearTimeout(timer);
    if(listening){const old=listening;listening=null;try{old.abort()}catch{}}
    if(speaking&&voice)voice.cancel();
    speaking=false;toggle();
  }
  function next(){clearTimeout(timer);if(hands&&!panel.hidden)timer=setTimeout(listen,460)}
- function speak(text,lang='en-IN',english=text){
-   if(!audible||!voice||!window.SpeechSynthesisUtterance){next();return}
-   const token=++generation;
-   voice.cancel();
-   const available=voice.getVoices();
-   const findVoice=locale=>{
-     const normalized=v=>v.lang.replace('_','-').toLowerCase();
-     return available.find(v=>normalized(v)===locale.toLowerCase())||
-       available.find(v=>normalized(v).split('-')[0]===locale.split('-')[0]);
+ // Choose from actual browser voices. Keep one preference per language.
+ const key='electroroute.speech.v1';
+ const locales=['en-IN','bn-IN','hi-IN'];
+ const samples={
+   'en-IN':'Hi, I’m Electra. Let’s explore the route from Kolkata to Siliguri. Would you like to compare charging stops?',
+   'bn-IN':'নমস্কার, আমি ইলেক্ট্রা। চলুন কলকাতা থেকে শিলিগুড়ি যাওয়ার পথে চার্জ দেওয়ার জায়গাগুলো দেখে নিই।',
+   'hi-IN':'नमस्ते, मैं इलेक्ट्रा हूँ। चलिए कोलकाता से सिलीगुड़ी तक रास्ते में चार्जिंग की जगहें देखते हैं।'
+ };
+ let prefs={rate:0.96,voices:{},lang:'en-IN'},previewing=false,watchdog;
+ try{
+   const data=JSON.parse(localStorage.getItem(key));
+   if(locales.includes(data?.lang))prefs.lang=data.lang;
+   if(Number.isFinite(data?.rate)&&data.rate>=.75&&data.rate<=1.25)prefs.rate=data.rate;
+   for(const l of locales)if(typeof data?.voices?.[l]==='string')prefs.voices[l]=data.voices[l];
+ }catch{}
+ const savePrefs=()=>{try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}};
+ const normalized=v=>(v.lang||'').replace('_','-').toLowerCase();
+ const voiceId=v=>[v.voiceURI||v.name||'',v.lang].join('|');
+ function ranked(lang){
+   const code=lang.toLowerCase(),family=code.split('-')[0];
+   const quality=v=>{
+     const name=v.name||'';
+     const natural=/natural|neural|premium|enhanced|wavenet|multilingual|studio/i.test(name);
+     const region=normalized(v)===code;
+     return (natural?80:0)+(region?36:0)+(/google|siri/i.test(name)?24:0)+(v.default?5:0)+
+       (v.localService?2:0)-(/espeak|compact|legacy/i.test(name)?20:0);
    };
-   const preferred=findVoice(lang);
-   const v=preferred||findVoice('en-IN');
-   const u=new window.SpeechSynthesisUtterance(preferred?text:english);
-   u.lang=v?.lang||(preferred?lang:'en-IN');u.rate=1;
-   if(v)u.voice=v;
-   speaking=true;toggle();
-   u.onend=()=>{if(token===generation){speaking=false;toggle();next()}};
-   u.onerror=()=>{if(token===generation){speaking=false;if(preferred&&lang!=='en-IN'){speak(english);return}audible=false;toggle();if(panel.hidden)toast('No speech output on this device.');else log('This browser could not speak. Text replies will stay on.');next()}};
-   try{voice.speak(u)}catch{u.onerror()}
+   let visible=[];
+   try{visible=(voice?.getVoices()||[]).filter(v=>normalized(v).split('-')[0]===family)}catch{}
+   return visible.sort((a,b)=>quality(b)-quality(a));
  }
+ function pick(lang){
+   const list=ranked(lang);
+   return list.find(v=>voiceId(v)===prefs.voices[lang])||list[0];
+ }
+ function spoken(text,lang){
+   if(!lang.startsWith('en'))return text;
+   return text
+    .replace(/₹\s*([\d,.]+)\s*(crore|cr|lakh|l)\b/gi,(_,value,unit)=>value.replace(/\.0+$/,'')+(/c/i.test(unit)?' crore':' lakh')+' rupees')
+    .replace(/\bEVs\b/g,'electric vehicles').replace(/\bEV\b/g,'electric vehicle')
+    .replace(/\bROI\b/g,'return on investment').replace(/\bML\b/g,'machine learning')
+    .replace(/\bMAE\b/g,'mean absolute error').replace(/\bRMSE\b/g,'root mean squared error')
+    .replace(/(\d)%/g,'$1 percent').replace(/\bkm\b/g,'kilometres')
+    .replace(/\b(\d{4})-(\d\d)-(\d\d)\b/g,(_,year,month,day)=>Number(day)+' '+['','January','February','March','April','May','June','July','August','September','October','November','December'][Number(month)]+' '+year)
+    .replace(/\b(\d+)\.0\b/g,'$1').replace(/[·•]/g,', ').replace(/\s+/g,' ').trim();
+ }
+ function refreshVoices(){
+   const lang=$('#voiceLocale').value||prefs.lang, list=ranked(lang), chosen=pick(lang);
+   const name=v=>(v.name||v.lang)+(v.localService===false?' · Online':'');
+   const select=$('#speakerChoice');
+   select.innerHTML='<option value="">Automatic'+(list.length?' · '+txt(list[0].name||list[0].lang):'')+'</option>'+
+     list.map(v=>'<option value="'+txt(voiceId(v))+'">'+txt(name(v))+'</option>').join('');
+   select.value=list.some(v=>voiceId(v)===prefs.voices[lang])?prefs.voices[lang]:'';
+   $('#voiceStatus').textContent=!voice||!window.SpeechSynthesisUtterance?'Speech is unavailable in this browser. You can still type.':
+     !list.length?(lang==='en-IN'?'No English voices listed yet. Preview will try the device default.':'No matching voice is listed. You’ll see the reply in this language and hear English if available.'):
+     (chosen?.localService===false?'Online voice. Your browser may send reply text to its voice provider.':'Using '+(chosen?.name||lang)+'.');
+   $('#previewVoice').disabled=!voice||!window.SpeechSynthesisUtterance;
+ }
+ function preferences(show){
+   halt();$('#voicePanel').hidden=!show;
+   panel.classList.toggle('tuning',show);
+   panel.querySelector('[data-action="tune"]').setAttribute?.('aria-expanded',String(show));
+   if(show){
+     $('#voiceLocale').value=$('#lang').value;
+     $('#voiceRate').value=String(prefs.rate);$('#readRate').textContent=prefs.rate.toFixed(2)+'×';
+     refreshVoices();$('#voiceLocale').focus()
+   }else if(!panel.hidden)$('#question').focus();
+ }
+ function speak(text,lang='en-IN',english=text,preview=false){
+   if((!audible&&!preview)||!voice||!window.SpeechSynthesisUtterance){next();return}
+   const token=++generation;
+   clearTimeout(watchdog);voice.cancel();
+   const primary=pick(lang);
+   const englishVoice=pick('en-IN');
+   const en={v:englishVoice,text:english,lang:'en-IN'};
+   const first=primary?{v:primary,text,lang}:en;
+   const queue=[first];
+   if(first.v){
+     const backup=ranked(first.lang).find(v=>v.localService&&v!==first.v);
+     if(backup)queue.push({...first,v:backup});
+     if(first.lang!=='en-IN')queue.push(en);
+     else if(!backup)queue.push({...en,v:undefined});
+   }
+   previewing=preview;speaking=true;toggle();
+   let current;
+   function finish(failed){
+     if(token!==generation)return;
+     clearTimeout(watchdog);speaking=false;previewing=false;toggle();
+     if(failed){
+       const note='Unable to play this voice. Try another in Voice settings or use text.';
+       if(preview)$('#voiceStatus').textContent=note;
+       else{audible=false;toggle();if(panel.hidden)toast(note);else log(note)}
+     }
+     next()
+   }
+   function play(){
+     if(token!==generation)return;
+     if(!queue.length){finish(true);return}
+     const item=queue.shift(),v=item.v;
+     const u=new window.SpeechSynthesisUtterance(spoken(item.text,item.lang));current=u;
+     u.lang=v?.lang||item.lang;u.rate=prefs.rate;u.pitch=1;
+     if(v)u.voice=v;
+     if(preview)$('#voiceStatus').textContent='Playing '+(v?.name||'the device default')+' · '+u.lang;
+     u.onend=()=>{if(current!==u||token!==generation)return;current=null;finish(false);if(preview)refreshVoices()};
+     u.onerror=()=>{
+       if(current!==u||token!==generation)return;
+       clearTimeout(watchdog);current=null;play()
+     };
+     watchdog=setTimeout(()=>{
+       if(current!==u||token!==generation)return;
+       current=null;voice.cancel();finish(true)
+     },Math.max(18000,100*u.text.length/prefs.rate+10000));
+     try{voice.speak(u)}catch{u.onerror()}
+   }
+   play();
+ }
+ $('#voiceLocale').onchange=()=>{
+   halt();$('#lang').value=$('#voiceLocale').value;$('#lang').onchange();refreshVoices()
+ };
+ $('#speakerChoice').onchange=()=>{
+   halt();prefs.voices[$('#voiceLocale').value]=$('#speakerChoice').value;savePrefs();refreshVoices()
+ };
+ $('#voiceRate').oninput=()=>{
+   if(previewing){halt();refreshVoices()}
+   prefs.rate=Math.min(1.25,Math.max(.75,Number($('#voiceRate').value)));
+   $('#readRate').textContent=prefs.rate.toFixed(2)+'×';savePrefs()
+ };
+ voice?.addEventListener?.('voiceschanged',()=>{if(!$('#voicePanel').hidden&&!previewing)refreshVoices()});
+
  function submit(raw,fromVoice=false){
    const text=raw.trim();if(!text)return;
    if(!fromVoice)halt();
@@ -1010,17 +1156,27 @@ const Electra=(()=>{
  panel.addEventListener('click',e=>{
    const el=e.target.closest('button');if(!el)return;
    if(el.dataset.say)submit(el.dataset.say);
+   if(el.dataset.action==='tune')preferences($('#voicePanel').hidden);
+   if(el.dataset.action==='previewVoice'){
+     if(previewing){halt();refreshVoices();return}
+     halt();const lang=$('#voiceLocale').value;
+     speak(samples[lang],lang,samples['en-IN'],true)
+   }
+   if(el.dataset.action==='voiceDone'){preferences(false);return}
    if(el.dataset.action==='talk'){if(hands)halt();else{halt();hands=true;listen()}}
    if(el.dataset.action==='sound'){audible=!audible&&!!voice;if(!voice)log('Text-to-speech is unavailable in this browser.');if(!audible)halt();toggle()}
    if(el.dataset.action==='chatclose')close()
  });
  $('#ask').onsubmit=e=>{e.preventDefault();submit($('#question').value)};
  $('#lang').onchange=()=>{
-   halt();const lang=$('#lang').value;
+   halt();const lang=$('#lang').value;prefs.lang=lang;savePrefs();
    presets(ElectraLanguage.prompts('start',lang));
    $('#question').placeholder=lang==='bn-IN'?'শহর বা পরিকল্পনা নিয়ে প্রশ্ন করুন…':lang==='hi-IN'?'शहर या योजना के बारे में पूछें…':'Ask about a site or plan…';
  };
- function close(){halt();panel.hidden=true;document.body.classList.remove('chatopen');Geo.focus()}
+ panel.querySelector('[data-action="tune"]').setAttribute?.('aria-expanded','false');
+ $('#lang').value=prefs.lang;welcome();toggle();
+ if(prefs.lang!=='en-IN')$('#lang').onchange();
+ function close(){panel.hidden=true;preferences(false);document.body.classList.remove('chatopen');Geo.focus()}
  function open(){panel.hidden=false;document.body.classList.add('chatopen');Geo.focus();if(innerWidth>760)$('#question').focus()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
  window.addEventListener('pagehide',halt);
@@ -1314,7 +1470,7 @@ document.addEventListener('input',e=>{
  if(el.id==='query'){
    state.query=el.value;calculate();stats();$('#count').textContent=visible.length+' locations';$('#results').innerHTML=results();showMap();
  }
- if(el.type==='range'){
+ if(el.type==='range'&&['sigma','budget','ev','range'].includes(el.id)){
    const value=+el.value;
    $('#'+el.id+'Value').textContent=el.id==='budget'?cash(value):value+({ev:'%',sigma:' m',range:' km'}[el.id]);
    state[el.id]=value;calculate();stats();showMap(false)
@@ -1322,7 +1478,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',async e=>{
  const el=e.target;
- if(el.type==='range'){render(false,true);$('#'+el.id)?.focus({preventScroll:true});return}
+ if(el.type==='range'&&['sigma','budget','ev','range'].includes(el.id)){render(false,true);$('#'+el.id)?.focus({preventScroll:true});return}
  switch(el.id){
  case 'district':chooseDistrict(el.value);break;
  case 'sort':state.sort=el.value;render(false);break;
@@ -1359,6 +1515,126 @@ function openBundled(name,type){
           const url=URL.createObjectURL(new Blob([bytes],{type}));
           window.open(url,'_blank','noopener'); setTimeout(()=>URL.revokeObjectURL(url),120000)
         }</script>
+<script>/* Optional email verification for the public HTTPS edition.
+   The Clerk project owns challenges, retries and authenticated sessions.
+   Only a deployment-time public key is accepted. Never use URL or storage overrides. */
+const EmailAccounts=(()=>{
+ 'use strict';
+ const publishableKey=(document.querySelector('meta[name="electroroute-clerk-key"]')?.content||'').trim();
+ const workspaceKey='electroRouteWB1';
+ const landing=location.origin+location.pathname;
+ const onWeb=location.protocol==='https:'||(['localhost','127.0.0.1'].includes(location.hostname)&&location.protocol==='http:');
+ let provider=null,status=!onWeb?'offline':!publishableKey?'unconfigured':'waiting';
+ let activeId='',onChange=null,initializing=null;
+ function endpoint(key){
+   if(!/^pk_(test|live)_[A-Za-z0-9+/=_-]+$/.test(key))throw Error('Invalid publishable key.');
+   const raw=atob(key.split('_').slice(2).join('_').replace(/-/g,'+').replace(/_/g,'/'));
+   if(!raw.endsWith('$'))throw Error('Invalid frontend domain.');
+   const domain=raw.slice(0,-1);
+   if(domain.length>253||!/^([a-z0-9][a-z0-9-]{0,62}\.)+[a-z]{2,63}$/.test(domain))throw Error('Invalid frontend domain.');
+   if(key.startsWith('pk_test_')&&!domain.endsWith('.clerk.accounts.dev')&&!domain.endsWith('.clerk.dev'))throw Error('Invalid development endpoint.');
+   if(key.startsWith('pk_live_')&&!domain.startsWith('clerk.'))throw Error('Invalid production endpoint.');
+   return 'https://'+domain;
+ }
+ function include(src,key){
+   return new Promise((resolve,reject)=>{
+     const el=document.createElement('script');
+     const timer=setTimeout(()=>{el.remove();reject(Error('Email service timed out.'))},12000);
+     el.src=src;el.async=true;el.crossOrigin='anonymous';
+     if(key)el.setAttribute('data-clerk-publishable-key',key);
+     el.onload=()=>{clearTimeout(timer);resolve()};
+     el.onerror=()=>{clearTimeout(timer);reject(Error('Email service unavailable.'))};
+     document.head.appendChild(el);
+   });
+ }
+ function verified(){
+   const u=provider?.user,s=provider?.session;
+   if(!u||s?.status!=='active'||!s.id||s.user?.id!==u.id||
+       !u.primaryEmailAddress?.emailAddress||u.primaryEmailAddress.verification?.status!=='verified')return null;
+   return u;
+ }
+ function changed(){
+   const id=verified()?.id||'';
+   if(activeId!==id){
+     const previous=activeId;activeId=id;
+     if(previous){location.replace(landing);return}
+     onChange?.(id);
+   }
+ }
+ async function init(listener){
+   onChange=listener;
+   if(status==='offline'||status==='unconfigured'||status==='ready')return;
+   if(initializing)return initializing;
+   initializing=(async()=>{
+     try{
+       const host=endpoint(publishableKey);
+       await include(host+'/npm/@clerk/ui@1/dist/ui.browser.js');
+       await include(host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',publishableKey);
+       const sdk=window.Clerk;
+       if(!sdk||!window.__internal_ClerkUICtor)throw Error('Could not load authentication.');
+       let deadline;
+       try{
+         await Promise.race([sdk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},afterSignOutUrl:landing}),
+           new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('Auth timeout')),15000)})]);
+       }finally{clearTimeout(deadline)}
+       provider=sdk;activeId=verified()?.id||'';status='ready';
+       sdk.addListener(changed);
+     }catch{provider=null;activeId='';status='failed'}
+   })();
+   return initializing;
+ }
+ function open(mode){
+   if(status!=='ready'||!provider)throw Error('Email verification is unavailable.');
+   const back=landing+'?account=verified';
+   if(mode==='register')provider.openSignUp({forceRedirectUrl:back,signInForceRedirectUrl:back});
+   else if(mode==='login')provider.openSignIn({forceRedirectUrl:back,signUpForceRedirectUrl:back});
+   else if(mode==='manage')provider.openUserProfile();
+   else throw Error('Unknown sign-in option.');
+ }
+ async function signOut(){
+   if(!provider)throw Error('No active account.');
+   await provider.signOut({redirectUrl:landing});
+ }
+ // User-editable preferences only. Nothing here authorizes access to a resource.
+ function record(user,valid){
+   const str=user.unsafeMetadata?.[workspaceKey];
+   if(!str)return null;
+   let data;try{data=JSON.parse(str)}catch{return null}
+   return valid(data)?data:null
+ }
+ async function request(method,data,owner,valid){
+   const u=verified(),sid=provider?.session?.id;
+   const expired='Your session changed. Reload the planner to continue.';
+   if(!u||u.id!==owner||!sid)throw Error(expired);
+   const old=record(u,valid);
+   if(method==='GET')return old;
+   let next;
+   if(method==='DELETE')next=null;
+   else if(method==='PATCH'&&old)next={...old,plan:data};
+   else if(method==='PUT'&&old||method==='POST'&&!old){
+     const {name,role,organization,district}=data;
+     next={name,role,organization,district,plan:old?.plan||null};
+   }else throw Error('The profile changed. Reload before saving.');
+   if(next&&!valid(next))throw Error('Check the profile fields.');
+   const payload=next?JSON.stringify(next):null;
+   if(payload&&new TextEncoder().encode(payload).length>4096)throw Error('This profile is too large.');
+   let result;
+   try{
+     if(typeof u.updateMetadata==='function')result=await u.updateMetadata({unsafeMetadata:{[workspaceKey]:payload}});
+     else {
+       const meta={...u.unsafeMetadata};
+       if(payload===null)delete meta[workspaceKey];else meta[workspaceKey]=payload;
+       result=await u.update({unsafeMetadata:meta});
+     }
+   }catch{throw Error('Could not save to the verified account. Check your connection and try again.')}
+   if(verified()?.id!==owner||provider.session?.id!==sid)throw Error(expired);
+   const saved=record(result||u,valid);
+   if(next&&!saved||!next&&saved)throw Error('The change was not confirmed. Reload before retrying.');
+   return saved;
+ }
+ return {init,open,signOut,request,get status(){return status},get user(){return verified()},get hasSession(){return !!provider?.session}};
+})();
+</script>
 <script>/* The full planner is available before registration. No authentication credentials are
    collected. Local editions save on this browser only. Hosting scopes data to its visitor. */
 (()=>{
@@ -1371,8 +1647,14 @@ function openBundled(name,type){
  const localKey='electroroute.private.demo.v1';
  const trigger=$('#profileBtn'),dialog=$('#dialog');
  let local=!!document.querySelector('meta[name=portable]')||location.hostname.endsWith('.github.io')||location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
- let profile=null,ready=false,error='',busy=false;
- const valid=p=>p&&typeof p.name==='string'&&p.name.length<=60&&Object.hasOwn(roles,p.role)&&typeof p.organization==='string'&&
+ let profile=null,ready=false,error='',busy=false,owner='',revision=0;
+ const emailMode=local&&location.protocol!=='file:';
+ const service=EmailAccounts;
+ const isVerified=()=>!!owner&&service.user?.id===owner;
+ const mail=()=>isVerified()?txt(service.user.primaryEmailAddress.emailAddress):'';
+ const signedFlow=new URLSearchParams(location.search).get('account')==='verified';
+
+ const valid=p=>p&&typeof p.name==='string'&&p.name.trim().length>0&&p.name.length<=60&&typeof p.role==='string'&&Object.hasOwn(roles,p.role)&&typeof p.organization==='string'&&p.organization.length<=90&&
    typeof p.district==='string'&&(!p.district||Districts.some(d=>d[0]===p.district));
  function localRequest(method,data){
    let record=JSON.parse(localStorage.getItem(localKey)||'null');
@@ -1384,6 +1666,8 @@ function openBundled(name,type){
    return record
  }
  async function request(method='GET',data={}){
+   if(owner)return service.request(method,data,owner,valid);
+   if(emailMode&&service.user)throw Error('Your account changed. Reopen the planner.');
    if(local)return localRequest(method,data);
    const response=await fetch('/api/profile',{method,cache:'no-store',credentials:'same-origin',headers:{'Content-Type':'application/json','X-ElectroRoute':'profile-v1'},...(method==='GET'?{}:{body:JSON.stringify(data)}),signal:AbortSignal.timeout(12000)});
    if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Profile storage is unavailable. You can still use all planning features.');
@@ -1394,34 +1678,58 @@ function openBundled(name,type){
    return valid(result.profile)?result.profile:null
  }
  function badge(){
-   const label=profile?'My profile':'Register a profile';
+   const active=emailMode&&service.status==='ready';
+   const label=profile?'My profile':owner?'Complete profile':active?'Sign in or register':'Register a profile';
    trigger.title=label;trigger.setAttribute('aria-label',label);
-   trigger.innerHTML=profile?'<i>'+txt(Array.from(profile.name.trim())[0]?.toUpperCase()||'P')+'</i><span>My profile</span>':icon('pin',18)+'<span>Register</span>';
+   trigger.innerHTML=profile?'<i>'+txt(Array.from(profile.name.trim())[0]?.toUpperCase()||'P')+'</i><span>My profile</span>':icon('pin',18)+'<span>'+(owner?'Profile':active?'Sign in':'Register')+'</span>';
  }
  const action=(id,title,style='light',ic='')=>'<button type="button" class="'+style+'" data-p="'+id+'">'+(ic?icon(ic,17):'')+title+'</button>';
  function open(title,html){
    dialog.classList.add('profileDialog');
    modal(title,html+'<div id="profileError" role="alert"></div>')
  }
+ function accountActions(){
+   return '<div class="accountActions">'+action('manage','Manage account','link')+action('signout','Sign out','link danger')+'</div>';
+ }
+ function entryView(){
+   let body='';
+   if(service.status==='ready'&&service.hasSession&&!isVerified()){
+     body='<p>Finish verifying your primary email address before opening an account profile.</p>'+accountActions();
+   }else if(service.status==='ready'){
+     body='<p>Use your Gmail or another email address. Enter the one-time code sent to your inbox. No Gmail password is needed.</p>'+
+       action('login','Sign in with email','primary wide')+action('register','Register with email','light wide')+
+       '<small class="privacy">Clerk handles email verification. Your role, profile and saved plan stay separate from this browser’s guest profile.</small>';
+   }else if(service.status==='failed'){
+     body='<p>Could not connect to the email service. Reload the page or use this device without signing in.</p>'+action('reload','Reload','primary wide');
+   }else{
+     body='<p class="authNotice">Email sign-in is not connected yet. No code can be sent. You can still use the planner and save one profile on this device.</p>';
+   }
+   open('Your ElectroRoute account','<div class="accountLead"><span aria-hidden="true">✉</span><div><b>Email verification</b><small>Registration and sign-in</small></div></div>'+body+
+     '<div class="guestEntry">'+action('device',profile?'Open device profile':'Create a device profile','light wide')+
+     action('guest','Continue as guest','link wide')+'</div>');
+ }
  function storageNote(){
+  if(isVerified())return 'Your profile and one saved plan sync with your verified email account. Deleting the profile leaves the sign-in account intact.';
   return local?'Stored on this browser only. Anyone using this browser profile can view it. Use a nickname on shared devices.':'Your profile and one saved scenario are private to your existing hosted session’s account. The app stores no password.';
  }
  function form(){
   const role=profile?.role||'user';
-  open(profile?'Edit profile':'Create a profile',
+  open(profile?'Edit profile':owner?'Complete your profile':'Create a profile',
+   (isVerified()?'<div class="emailIdentity">Verified email · '+mail()+'</div>':'')+
    '<p>Choose your preferred tools. Registration is optional.</p><form id="profileForm">'+
    '<div class="roleGrid">'+Object.entries(roles).map(([key,[name,copy,ic]])=>'<label><input type="radio" name="role" value="'+key+'" '+(key===role?'checked':'')+'><span>'+icon(ic,19)+'<b>'+name+'</b><small>'+copy+'</small></span></label>').join('')+'</div>'+
    '<label class="field">Display name<input name="name" maxlength="60" autocomplete="nickname" required placeholder="Your name or nickname" value="'+txt(profile?.name||'')+'"></label>'+
    '<label class="field">Organization <small>· optional</small><input name="organization" maxlength="90" autocomplete="organization" placeholder="Company, department or college" value="'+txt(profile?.organization||'')+'"></label>'+
    '<label class="field">Preferred area<select name="district">'+option('','All of West Bengal',profile?.district||'')+Districts.map(([d])=>option(d,d,profile?.district)).join('')+'</select></label>'+
    '<small class="privacy">'+storageNote()+' Roles are self-declared. They grant no official status or permissions.</small>'+
-   '<button type="submit" class="primary wide">'+(profile?'Save changes':local?'Create local profile':'Register profile')+'</button></form>'+
-   action('cancel',profile?'Cancel':'Continue without registering','link wide'))
+   '<button type="submit" class="primary wide">'+(profile?'Save changes':local&&!owner?'Create local profile':'Register profile')+'</button></form>'+
+   action('cancel',profile?'Cancel':owner?'Finish later':'Continue without registering','link wide')+(isVerified()?accountActions():''))
  }
- function view(){
+ function view(device=false){
    if(!ready)return open('My profile','<p>Loading your profile…</p>');
+   if(emailMode&&!owner&&!device&&!profile)return entryView();
    if(error)return open('Profile storage','<p>'+txt(error)+'</p>'+action('retry','Try again','primary wide')+action('cancel','Continue without registering','link wide'));
-   if(!profile)return form();
+    if(!profile)return form();
    const {role,name,organization,district,plan:saved}=profile;
    const gap=Districts.map(d=>d[0]).filter(d=>!plan.sites.some(s=>s.district===d));
    const low=sites.filter(s=>!district||s.district===district).sort((a,b)=>a.cost-b.cost)[0];
@@ -1431,33 +1739,37 @@ function openBundled(name,type){
     government:['Review district funding',gap.length+' districts have no funded proposal under the current plan.'+(gap.length?' These include '+txt(gap.slice(0,3).join(', '))+'.':''),'plan'],
     other:['Open forecast lab','Train a one-day model and compare it with a baseline.','lab']
    }[role];
-   open('My profile','<div class="summary"><small>'+roles[role][0]+' · self-declared</small><h2>'+txt(name)+'</h2><p>'+txt([organization,district||'West Bengal'].filter(Boolean).join(' · '))+'</p></div>'+
+   open(owner?'My profile':local?'Device profile':'My profile',(isVerified()?'<div class="emailIdentity">Verified email · '+mail()+'</div>':'')+'<div class="summary"><small>'+roles[role][0]+' · self-declared</small><h2>'+txt(name)+'</h2><p>'+txt([organization,district||'West Bengal'].filter(Boolean).join(' · '))+'</p></div>'+
     '<p>'+focus[1]+'</p>'+action('go-'+focus[2],focus[0],'primary wide',roles[role][2])+action('area','Explore '+txt(district||'West Bengal'),'light wide','pin')+
     '<h3>My scenario</h3><small>'+(saved?'Saved budget '+cash(Number(saved.budget))+' · '+fmt(Number(saved.ev),1)+'% EV share. Saving again replaces this plan.':'Keep the current budget, outages, EV assumptions and trip for another visit.')+'</small>'+
     '<div class="row actions">'+action('save',saved?'Replace plan':'Save current plan','light wide','wallet')+(saved?action('load','Open plan','light wide','plan'):'')+'</div>'+
-    '<p><small>'+storageNote()+'</small></p><div class="row">'+action('edit','Edit profile','link')+action('remove','Delete profile','link danger')+'</div>')
+    '<p><small>'+storageNote()+'</small></p><div class="row">'+action('edit','Edit profile','link')+action('remove','Delete profile','link danger')+'</div>'+(owner?accountActions():emailMode?action('entry','Email sign-in and registration','light wide'):''))
  }
  async function init(refresh=false){
-   try{error='';profile=await request()}
-   catch(e){error=local?'This browser blocks local profile storage. Try a regular tab.':e.message}
+   const epoch=++revision;
+   ready=false;profile=null;error='';
+   owner=emailMode?service.user?.id||'':'';
+   try{const next=await request();if(revision!==epoch)return;profile=next}
+   catch(e){if(revision!==epoch)return;error=local&&!owner?'This browser blocks local profile storage. Try a regular tab.':e.message}
    ready=true;badge();
-   if((refresh||dialog.classList.contains('profileDialog'))&&dialog.open)view()
+   if(dialog.classList.contains('profileDialog')&&dialog.open)view();
+   else if(refresh&&owner&&!dialog.open)view()
  }
  async function update(method,data){
    if(busy)return;
    busy=true;
-   const box=$('#profileError');
+   const box=$('#profileError'),epoch=revision;
    try{
      const result=await request(method,data);
-     profile=result;badge();
+     if(epoch!==revision)return;profile=result;badge();
      if(dialog.open&&dialog.classList.contains('profileDialog')){
        if(method==='DELETE')dialog.close();else view()
      }
      toast(method==='DELETE'?'ElectroRoute profile and saved plan removed.':method==='PATCH'?'Your plan is saved.':method==='POST'?'Profile created.':'Profile updated.')
-   }catch(e){if(box)box.textContent=local?'Could not write browser storage. Check your browser settings.':e.message}
+   }catch(e){if(epoch===revision&&box)box.textContent=local&&!owner?'Could not write browser storage. Check your browser settings.':e.message}
    finally{busy=false}
  }
- trigger.onclick=()=>{Electra.close();view()};
+ trigger.onclick=()=>{Electra.close();if(ready&&emailMode&&!owner&&(service.status==='ready'||!profile))entryView();else view()};
  dialog.addEventListener('close',()=>dialog.classList.remove('profileDialog'));
  dialog.addEventListener('submit',e=>{
    if(e.target.id!=='profileForm')return;
@@ -1471,6 +1783,20 @@ function openBundled(name,type){
    const a=e.target.closest('[data-p]')?.dataset.p;
    if(!a||busy)return;
    if(a==='cancel'){if(profile)view();else dialog.close();return}
+   if(a==='guest'){dialog.close();return}
+   if(a==='device'){view(true);return}
+   if(a==='entry'){entryView();return}
+   if(a==='reload'){location.reload();return}
+   if(a==='login'||a==='register'||a==='manage'){
+     dialog.close();
+     try{service.open(a)}catch{toast('Could not open email verification. Try again.')}
+     return
+   }
+   if(a==='signout'){
+     busy=true;
+     service.signOut().catch(()=>{if($('#profileError'))$('#profileError').textContent='Sign-out could not be confirmed. Reconnect and try again.'}).finally(()=>{busy=false});
+     return
+   }
    if(a==='retry'){init(true);return}
    if(!profile)return;
    if(a==='edit')form();
@@ -1491,7 +1817,15 @@ function openBundled(name,type){
      go(a.slice(3))
    }
  });
- badge();init();
+ badge();
+ if(emailMode)service.init(()=>init(true)).then(()=>{
+   if(signedFlow){
+     const url=new URL(location.href);url.searchParams.delete('account');
+     history.replaceState(null,'',url.pathname+url.search+url.hash);
+   }
+   return init(signedFlow);
+ });
+ else init();
 })();
 </script>
 <script>// Decorative Kolkata taxi. Never capture pointers, consume gestures or alter planner state.
