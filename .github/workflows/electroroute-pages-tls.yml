@@ -1,0 +1,27 @@
+name: ElectroRoute Pages TLS check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/electroroute-pages-tls.yml']
+permissions: {}
+jobs:
+  handshake:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Check certificate and hybrid TLS on the public Pages hostname
+        shell: bash
+        run: |
+          set -euo pipefail
+          host=mehtadhruvl568-lgtm.github.io
+          openssl version
+          # Only allow the standard hybrid group for this test connection.
+          # A successful test checks this endpoint, not every user's browser.
+          timeout 25 openssl s_client -brief -tls1_3 -groups X25519MLKEM768 \
+            -connect "$host:443" -servername "$host" \
+            -verify_hostname "$host" -verify_return_error </dev/null 2>&1 |
+            tee "$RUNNER_TEMP/pages-handshake.txt"
+          grep -Fq 'Verification: OK' "$RUNNER_TEMP/pages-handshake.txt"
+          grep -Fq 'TLSv1.3' "$RUNNER_TEMP/pages-handshake.txt"
+          echo "Verified TLS 1.3 with X25519MLKEM768 on $host for this connection." >> "$GITHUB_STEP_SUMMARY"
