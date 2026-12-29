@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta name="portable" content="local">
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
 <meta name="electroroute-clerk-key" content="pk_test_cmVsZXZhbnQtaGVkZ2Vob2ctOTMwMy5jbGVyay5hY2NvdW50cy5kZXYk">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101d38">
@@ -150,7 +150,24 @@ header .profileBtn i{background:var(--clay)}
 #readRate{float:right;color:var(--clay);font-variant-numeric:tabular-nums}
 @media(max-width:395px){.chathead>div>small{display:none}#chat .chathead .orb{width:32px;height:32px}#chat .chathead .tune svg{display:none}#voicePanel{padding:14px 16px}}
 </style>
-<link rel="stylesheet" href="puja-v1/festival.css"><meta name="author" content="Dhruv Mehta"><meta name="copyright" content="© 2026 Dhruv Mehta · ElectroRoute"></head>
+<link rel="stylesheet" href="puja-v1/festival.css"><meta name="author" content="Dhruv Mehta"><meta name="copyright" content="© 2026 Dhruv Mehta · ElectroRoute"><style>#fieldWindow{background:#f9f5ec;border:none;border-radius:18px;margin:auto;padding:0;width:min(1140px,97vw);height:95vh;height:95dvh;max-width:100vw;max-height:100dvh;overflow:hidden;box-shadow:0 20px 62px #0b221e40}
+#fieldWindow[open]{display:flex;flex-direction:column}
+#fieldWindow::backdrop{background:#0e2424bf}
+#fieldWindow iframe{border:none;display:block;width:100%;flex:1;min-height:0}
+#fieldWindow .fieldNav{display:flex;align-items:center;justify-content:space-between;background:#fff9ec;color:#14554e;padding:0 18px;min-height:44px}
+#fieldWindow .fieldNav small{font-size:.79rem;color:#4b5e5a}
+#fieldWindow .fieldNav button{font-size:.9rem;min-height:44px;color:#14554e}
+#fest .jump{gap:clamp(10px,1.7vw,26px)}
+.evid button.link{display:block;margin:6px 0}
+@media(max-width:930px){#fest .jump{gap:9px}#fest .jump button{font-size:.83rem}}
+@media(max-width:760px){
+ #fieldWindow{width:100vw;height:100vh;height:100dvh;border-radius:0}
+ #fieldWindow .fieldNav{padding:0 12px}#fieldWindow .fieldNav small{font-size:.71rem}
+ #returnBar .blossom,#returnBar button[data-f="calc"]{display:none}
+ #returnBar [data-land]{margin-left:auto}
+ #fest .jump{gap:4px}#fest .jump button{font-size:clamp(.69rem,3.39vw,.91rem)}
+}
+</style></head>
 <body>
 <header id="plannerHeader">
  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#af3f2b"/><path d="M22 5 8 23h10l-2 12 16-20H21Z" fill="white"/><path d="m21 15 1-10-8 10Z" fill="#ffce7b"/></svg><b>Electro<span>Route</span></b></div>
@@ -184,7 +201,7 @@ header .profileBtn i{background:var(--clay)}
  <div class="seam"></div>
  <div class="fbar wrap">
  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#af3f2b"/><path d="M22 5 8 23h10l-2 12 16-20H21Z" fill="white"/><path d="m21 15 1-10-8 10Z" fill="#ffce7b"/></svg><b>Electro<span>Route</span></b></div>
- <div class="jump"><button data-f="discover" class="current">Discover</button><button data-f="planner">EV planner</button><button data-f="reports">Reports</button></div>
+ <div class="jump"><button data-f="discover" class="current">Discover</button><button data-f="planner">EV planner</button><button data-land>Site check</button><button data-f="reports">Reports</button></div>
  <div class="opts"><button class="tone" data-f="tone" aria-label="Change theme"><span class="blossom" aria-hidden="true"></span><span id="themeTxt">Durga Puja</span><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
  <button data-f="taxi" class="cab"><span class="ambassador" aria-hidden="true"></span><span id="cabtxt">Stop taxi</span></button></div>
  </div>
@@ -229,9 +246,9 @@ header .profileBtn i{background:var(--clay)}
  <div id="reading" class="wrap" hidden>
   <div class="libraryIntro"><div class="kicker">ElectroRoute &nbsp; / &nbsp; West Bengal</div><h1>Reports &amp; calculations</h1><p>Trace the numbers, test a different estimate or explore how the planning tools work.</p></div>
   <div class="pubList">
-  <div><div class="folio">₹</div><div><span class="kicker">Cost study · PDF · 10 pages</span><h2>EV charging setup budget</h2><p>See the 11 proposals, the estimate for Salt Lake, a Kolkata Police tender and a sample 60 kW installation.</p></div><button data-f="budget" class="solid">Read report</button></div>
+  <div><div class="folio">₹</div><div><span class="kicker">Cost study · PDF · 10 pages</span><h2>EV charging setup budget</h2><p>See the 11 proposals, the estimate for Salt Lake, a simulated power check and a sample 60 kW installation.</p></div><button data-f="budget" class="solid">Read report</button></div>
   <div><div class="folio">±</div><div><span class="kicker">Interactive · Works offline</span><h2>Budget calculator</h2><p>Enter your own quotes, estimate payback and test the allocation across all 69 proposals.</p></div><button data-f="calc" class="solid">Calculate</button></div>
-  <div><div class="folio">A–Z</div><div><span class="kicker">Engineering guide · PDF</span><h2>ElectroRoute from A to Z</h2><p>Read the earlier technology report covering the planner, geographic model, machine learning and voice assistant.</p></div><button data-f="tech" class="solid">Read guide</button></div>
+  <div><div class="folio">A–Z</div><div><span class="kicker">Engineering guide · PDF</span><h2>ElectroRoute from A to Z</h2><p>Earlier project architecture and ML methods. This edition uses typed questions, spoken replies and manually placed pins.</p></div><button data-f="tech" class="solid">Read guide</button></div>
   </div>
   <div class="projectNote"><div><div class="kicker">Default simulation</div><h2>₹2.50 crore · 11 proposed sites</h2><p>The optimizer estimates 598 daily sessions. These are simulated results. Actual costs depend on site surveys and quotations.</p></div><button class="line" data-f="optim">Open optimizer</button></div>
  </div>
@@ -239,7 +256,7 @@ header .profileBtn i{background:var(--clay)}
  <div id="inside"></div><p class="readFoot">If a document does not appear in your browser, use Download to read it on your device.</p></div>
  <div class="wrap festFooter">© 2026 Dhruv Mehta · ElectroRoute &nbsp; · &nbsp; West Bengal EV planning study <span>All rights reserved · Third-party credits in Guide</span></div>
 </div>
-<div id="returnBar"><button data-f="discover"><span class="blossom" aria-hidden="true"></span>Bengal home</button><span id="helloBn" lang="bn">শারদীয়ার শুভেচ্ছা</span><span style="flex:1"></span><span class="ownership">© 2026 Dhruv Mehta · ElectroRoute</span><button data-f="calc">Cost calculator</button><button data-f="reports"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg> Reports</button></div>
+<div id="returnBar"><button data-f="discover"><span class="blossom" aria-hidden="true"></span>Bengal home</button><span id="helloBn" lang="bn">শারদীয়ার শুভেচ্ছা</span><span style="flex:1"></span><span class="ownership">© 2026 Dhruv Mehta · ElectroRoute</span><button data-land>Site check</button><button data-f="calc">Cost calculator</button><button data-f="reports"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg> Reports</button></div>
 <main>
  <nav id="rail" aria-label="Main tools"></nav>
  <aside id="side" aria-label="Planning controls"></aside>
@@ -250,7 +267,7 @@ header .profileBtn i{background:var(--clay)}
   <div id="modes"></div>
   <div class="credit" id="credit"></div>
   <div id="legend"></div>
-  <button id="assistant" data-action="assistant" aria-label="Open voice assistant"><span class="orb"></span><span>Ask Electra</span><span data-icon="mic"></span></button>
+  <button id="assistant" data-action="assistant" aria-label="Open voice assistant"><span class="orb"></span><span>Ask Electra</span><span data-icon="volume"></span></button>
   <button id="mobileSwitch" data-action="switch">View sites</button>
  </section>
 </main>
@@ -606,7 +623,7 @@ const PlanningAssistant = (() => {
     if(type==='weather')return result(weather&&Number.isFinite(weather.temperature)?'The latest retrieved Kolkata weather response reports '+weather.temperature+' °C'+(weather.time?' at '+weather.time:'')+'.':'No weather reading is available.','Open-Meteo');
     if(type==='unknown')return result('I could not match that question to the planning data. Try “Which site ranks first?”, “Compare site ID '+sites[0].id+' and site ID '+sites[1].id+'”, or “Forecast daily charging sessions”.','Planning copilot',last);
     if(type==='nearby'){
-      if(!position)return result('Use the map’s location control to share your position, then ask again. The map contains planning candidates, and their operating status is unverified.',scenario);
+      if(!position)return result('Use the map’s location control to enter a starting point, then ask again. The map contains planning candidates, and their operating status is unverified.',scenario);
       const radians=x=>x*Math.PI/180;
       const ranked=sites.map(s=>{const a=Math.sin(radians(s.lat-position.lat)/2)**2+Math.cos(radians(position.lat))*Math.cos(radians(s.lat))*Math.sin(radians(s.lng-position.lng)/2)**2;return {s,km:12742*Math.asin(Math.min(1,Math.sqrt(a)))};}).sort((a,b)=>a.km-b.km);
       return result(ranked[0].s.location+' is the closest planning candidate, '+n(ranked[0].km,2)+' km in a straight line. Its operating status is unverified.',scenario,ranked[0].s.id);
@@ -734,7 +751,7 @@ const Commands=(()=>{
    if(/heat ?map|density|demand map|মানচিত্র|চাহিদার ম্যাপ|হিট ম্যাপ|मांग का नक्शा|हीट मैप/.test(q)||(/চাহিদা|मांग/.test(q)&&!names.length&&tab!=='compare'&&!selected))return ask('Showing the relative demand layer. Each point uses simulated traffic.','heat',[first?.district||a.district,!!first]);
    if(/budget|optimis|optimiz|funded|investment plan|বাজেট|बजट/.test(q))return ask('','plan');
    if(/west bengal|all sites|whole state|show all|reset map|পশ্চিমবঙ্গ|সব জায়গা|पश्चिम बंगाल/.test(q)&&!names.length)return ask('Showing '+sites.length+' simulated sites in all '+Districts.length+' districts.','all');
-   if(/near me|closest to me|nearby|কাছাকাছি|नज़दीक/.test(q))return ask('Use the location control on the map to share your position once. I’ll find the nearest candidate, subject to field verification.');
+   if(/near me|closest to me|nearby|কাছাকাছি|नज़दीक/.test(q))return ask('Use the location control on the map to set a starting point. I’ll find the nearest candidate, subject to field verification.');
    if(/how many districts|how many sites|how many locations|how many stations/.test(q))return ask('The study has '+sites.length+' candidates across '+Districts.length+' districts. '+plan.sites.length+' sites are funded by the current scenario.');
    const comparing=names.length>=2||/compare|versus|তুলনা|तुलना|\bvs\b/.test(q)||(tab==='compare'&&!names.length&&/which|cheaper|less|higher|better|distance|far apart|price difference|more|them|সস্তা|সেরা|কম|দূরত্ব|চাহিদা|কত দূর|বেশি|খরচ|সর্বোচ্চ|রিটার্ন|सस्ता|बेहतर|खर्च|लागत|दूरी|मांग|कम|ज़्यादा|रिटर्न/.test(q));
    if(comparing){
@@ -876,7 +893,7 @@ function bar(label,value,pc,color=''){return '<div class="bar"><div class="row">
      L.circle(loc(selected),{radius:current.sigma,weight:1.6,color:'#285ff0',fillOpacity:.1,dashArray:'5 5',interactive:false}).addTo(lines);
      if(z>10)selected.sensors.forEach(p=>L.circleMarker(loc(p),{color:'#fff',fillColor:'#f2933e',radius:2+p.flow/470,fillOpacity:1,weight:1}).bindTooltip(fmt(p.flow)+' synthetic vehicles/day').addTo(lines));
    }
-   if(gps)L.circleMarker(gps,{color:'#fff',fillColor:'#0577ec',fillOpacity:1,radius:9,weight:3}).bindTooltip('Your position').addTo(dots);
+   if(gps)L.circleMarker(gps,{color:'#fff',fillColor:'#0577ec',fillOpacity:1,radius:9,weight:3}).bindTooltip('Your reference point').addTo(dots);
    if(single)list=[selected,...list.filter(s=>s.id!==selected.id)];
    if(heat)for(const s of list){
      const size=22+s.served*.75;
@@ -1023,8 +1040,8 @@ const ElectraLanguage=(()=>{
 })();
 
 const Electra=(()=>{
- const panel=$('#chat'), SR=window.SpeechRecognition||window.webkitSpeechRecognition,voice=window.speechSynthesis;
- let listening=null, hands=false, speaking=false, timer, generation=0, audible=!!voice;
+ const panel=$('#chat'), voice=window.speechSynthesis;
+ let speaking=false, generation=0, audible=!!voice;
  panel.innerHTML='<div class="chathead"><span class="orb"></span><div><h2>Electra</h2><small>Planning assistant</small></div><div class="push"></div>'+button('tune','Voice','tune','plain tune','Voice settings')+button('sound','','volume','plain','Toggle spoken replies')+button('chatclose','','close','plain','Close and stop voice')+'</div>'+
  '<section id="voicePanel" aria-label="Voice settings" hidden><h3>How should Electra sound?</h3><p>Pick a voice for each language, then listen to a short sample.</p>'+
  '<label>Language<select id="voiceLocale"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label>'+
@@ -1035,14 +1052,13 @@ const Electra=(()=>{
  '<div class="dialogue" role="log"></div><div class="examples"></div>'+
  '<div class="speech"><select id="lang" aria-label="Voice and reply language"><option value="en-IN">English (IN)</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button data-action="talk"></button></div>'+
  '<form id="ask"><input id="question" aria-label="Ask Electra" placeholder="Ask about a site or plan…" maxlength="260" autocomplete="off">'+button('send','','send','primary','Send message')+'</form>'+
- '<small id="privacy">Voice may go online. Type offline. Some replies and unavailable voices fall back to English.</small>';
+ '<small id="privacy">Type a question or choose a suggestion. Online voices may send text to your speech provider.</small>';
  function toggle(){
    $('#previewVoice').textContent=previewing?'Stop preview':'Preview voice';
    panel.querySelector('[data-action="sound"]').innerHTML=icon(audible?'volume':'mute');
    const btn=panel.querySelector('[data-action="talk"]');
-   btn.innerHTML=icon(hands?'stop':'mic',18)+(hands?(listening?'Listening…':speaking?'Speaking…':'Stop voice'):'Start voice');
-   btn.className=hands?'listening':'primary';
-   panel.classList.toggle('live',!!listening||speaking)
+   btn.hidden=!speaking;btn.innerHTML=icon('stop',18)+'Stop audio';btn.className='primary';
+   panel.classList.toggle('live',speaking)
  }
  function presets(tags){$('.examples').innerHTML=tags.map(k=>'<button type="button" data-say="'+txt(k)+'">'+txt(k)+'</button>').join('')}
  function log(text,mine=false,lang='en-IN'){
@@ -1052,12 +1068,12 @@ const Electra=(()=>{
  function welcome(){log('নমস্কার! I’m Electra. I can compare sites, test an outage or find charging stops. What would you like to explore?');presets(ElectraLanguage.prompts('start',$('#lang').value))}
 
  function halt(){
-   generation++;hands=false;previewing=false;clearTimeout(watchdog);clearTimeout(timer);
-   if(listening){const old=listening;listening=null;try{old.abort()}catch{}}
+   generation++;previewing=false;clearTimeout(watchdog);
+   
    if(speaking&&voice)voice.cancel();
    speaking=false;toggle();
  }
- function next(){clearTimeout(timer);if(hands&&!panel.hidden)timer=setTimeout(listen,460)}
+ 
  // Choose from actual browser voices. Keep one preference per language.
  const key='electroroute.speech.v1';
  const locales=['en-IN','bn-IN','hi-IN'];
@@ -1127,7 +1143,7 @@ const Electra=(()=>{
    }else if(!panel.hidden)$('#question').focus();
  }
  function speak(text,lang='en-IN',english=text,preview=false){
-   if((!audible&&!preview)||!voice||!window.SpeechSynthesisUtterance){next();return}
+   if((!audible&&!preview)||!voice||!window.SpeechSynthesisUtterance){return}
    const token=++generation;
    clearTimeout(watchdog);voice.cancel();
    const primary=pick(lang);
@@ -1151,7 +1167,7 @@ const Electra=(()=>{
        if(preview)$('#voiceStatus').textContent=note;
        else{audible=false;toggle();if(panel.hidden)toast(note);else log(note)}
      }
-     next()
+
    }
    function play(){
      if(token!==generation)return;
@@ -1187,10 +1203,10 @@ const Electra=(()=>{
  };
  voice?.addEventListener?.('voiceschanged',()=>{if(!$('#voicePanel').hidden&&!previewing)refreshVoices()});
 
- function submit(raw,fromVoice=false){
+ function submit(raw){
    const text=raw.trim();if(!text)return;
-   if(!fromVoice)halt();
-   const lang=fromVoice?$('#lang').value:/[\u0980-\u09ff]/.test(text)?'bn-IN':/[\u0900-\u097f]/.test(text)?'hi-IN':$('#lang').value;
+   halt();
+   const lang=/[\u0980-\u09ff]/.test(text)?'bn-IN':/[\u0900-\u097f]/.test(text)?'hi-IN':$('#lang').value;
    log(text,true,lang);$('#question').value='';
    if(/^(stop|cancel|stop listening|stop voice|goodbye|বন্ধ|থামো|শোনা বন্ধ করো|রেকর্ডিং বন্ধ করো|रुको|सुनना बंद करो)[.!।]?$/i.test(text)){halt();log('Voice mode stopped.');return}
    const command=Commands.parse(text,context());
@@ -1200,18 +1216,6 @@ const Electra=(()=>{
    log(reply,false,spokenLang);
    presets(ElectraLanguage.prompts(state.tab,lang));
    speak(reply,spokenLang,english);
- }
- function listen(){
-   if(!hands||listening||panel.hidden)return;
-   if(!SR){halt();log('Speech recognition is unavailable here. Try Chrome or Edge with microphone access, or use the text box.');return}
-   try{
-     const r=new SR();listening=r;
-     r.lang=$('#lang').value;r.interimResults=false;r.continuous=false;r.maxAlternatives=1;
-     r.onresult=e=>{if(listening!==r)return;listening=null;try{r.stop()}catch{}toggle();submit(e.results[0][0].transcript,true)};
-     r.onerror=e=>{if(listening!==r)return;halt();log(({'not-allowed':'Microphone access is blocked. Allow it in browser settings on the hosted page.','no-speech':'I didn’t hear anything. Start voice to try again.','network':'The browser’s speech service is offline.','audio-capture':'No microphone was detected.','language-not-supported':'This recognition language is unavailable.'}[e.error]||'Speech input ended.')+' You can still type here.')};
-     r.onend=()=>{if(listening===r){halt();log('Voice session ended. Start again or type your next request.')}};
-     r.start();toggle()
-   }catch{halt();log('Your browser could not start the microphone. You can still type commands.')}
  }
  panel.addEventListener('click',e=>{
    const el=e.target.closest('button');if(!el)return;
@@ -1223,7 +1227,7 @@ const Electra=(()=>{
      speak(samples[lang],lang,samples['en-IN'],true)
    }
    if(el.dataset.action==='voiceDone'){preferences(false);return}
-   if(el.dataset.action==='talk'){if(hands)halt();else{halt();hands=true;listen()}}
+   if(el.dataset.action==='talk')halt()
    if(el.dataset.action==='sound'){audible=!audible&&!!voice;if(!voice)log('Text-to-speech is unavailable in this browser.');if(!audible)halt();toggle()}
    if(el.dataset.action==='chatclose')close()
  });
@@ -1250,48 +1254,53 @@ const Electra=(()=>{
 </script>
 <script>'use strict';
 const FieldCheck=(()=>{
- const tests=[
- ['Existing chargers','Check the official station directory and call the operator. Record connector type and an on-site visit.'],
- ['Grid and load','Get a written feasibility letter and connection estimate for the requested load from the local utility. A nearby pole is insufficient.'],
- ['Land and approvals','Check the parcel record, owner consent, zoning, local permissions and the right to operate a public charger.'],
- ['Parking and access','Measure bay size, queue space and accessible entry and exit on a dated site survey.'],
- ['Site safety','Request professional review of flooding, drainage, electrical protection, earthing and fire access.'],
- ['Installation price','Compare itemised utility and vendor quotations, including civil works, taxes, warranty and ongoing charges.']
- ];
- const db=new Map();
- const get=id=>db.get(id)||tests.map(()=>({status:'unknown',ref:''}));
+ 'use strict';
+ const summaries=new Map(),desk=document.createElement('dialog');
+ desk.id='fieldWindow';desk.setAttribute('aria-label','Infrastructure check');
+ desk.innerHTML='<div class="fieldNav"><button type="button">← Back to planner</button><small>Field assessment</small></div><iframe title="Infrastructure check" allow="geolocation &apos;none&apos;; microphone &apos;none&apos;; camera &apos;none&apos;" referrerpolicy="no-referrer"></iframe>';
+ document.body.appendChild(desk);
+ const frame=desk.querySelector('iframe');
+ let pending,initialized=false,api=null;
  function overview(id){
-  const a=get(id),done=a.filter(r=>r.status!=='unknown').length,issues=a.filter(r=>r.status==='issue').length;
-  return {done,issues,label:issues?'Concern recorded':done===tests.length?'Evidence logged · review pending':'Infrastructure unverified'}
+  return summaries.get('P'+Number(id))||{label:'Infrastructure unverified',done:0,total:9,issues:0}
  }
  function summary(id){
-  const s=overview(id);
-  return '<div class="evid"><strong>'+s.label+'</strong><p>'+s.done+' of 6 checks documented. These scores are simulated.</p><button class="link" data-survey="'+id+'">Check infrastructure</button></div>'
+  const a=overview(id);
+  return '<div class="evid"><strong>'+txt(a.label)+'</strong><p>'+a.done+' of '+a.total+' checks have supporting entries. Suitability is simulated.</p><button class="link" data-survey="'+Number(id)+'">Check infrastructure →</button> <button class="link" data-land-around="'+Number(id)+'">Nearby planning towns</button></div>'
  }
- function open(id){
-  const site=byId(id);if(!site)return;
-  const a=get(id),dlg=$('#dialog');
-  dlg.classList.remove('profileDialog');dlg.classList.add('auditDlg');
-  const today=new Date().toLocaleDateString('en-CA');
-  const form='<form id="auditForm"><p>WB '+site.id+' · '+txt(site.district)+' · approximate location</p><p>Record a dated source for each assessment. This local checklist cannot certify a site or change its synthetic rank. Do not enter personal information.</p><p><a href="https://wbsedcl.in/irj/go/km/docs/internet/new_website/EV.html" target="_blank" rel="noopener noreferrer">WBSEDCL and station locator</a> &nbsp;·&nbsp; <a href="https://www.cesc.co.in/olnc" target="_blank" rel="noopener noreferrer">CESC connections</a></p>'+
-  tests.map(([title,desc],i)=>'<fieldset><legend>'+title+'</legend><p>'+desc+'</p><select aria-label="'+title+' status" name="s'+i+'">'+[['unknown','Unverified'],['review','Evidence collected'],['issue','Concern found']].map(([k,v])=>'<option value="'+k+'" '+(k===a[i].status?'selected':'')+'>'+v+'</option>').join('')+'</select><input aria-label="'+title+' reference" placeholder="Date and document reference" name="note'+i+'" maxlength="150" value="'+txt(a[i].ref)+'"></fieldset>').join('')+
-  '<small>Checks last only in this tab. Use Save and download to keep a copy. Decisions require independent review.</small><div id="auditError" role="alert"></div><div class="row"><button class="primary" type="submit">Save in tab</button><button class="light" type="submit" value="file">Save and download</button></div></form>';
-  modal('Site checks · '+site.name,form);
-  dlg.addEventListener('close',()=>dlg.classList.remove('auditDlg'),{once:true});
-  const f=$('#auditForm');
-  f.onsubmit=e=>{
-   e.preventDefault();const data=new FormData(f);
-   const record=tests.map((_,i)=>({status:data.get('s'+i),ref:data.get('note'+i).trim()}));
-   const bad=record.findIndex(row=>row.status!=='unknown'&&!row.ref);
-   if(bad>=0){$('#auditError').textContent='Add a source and date for '+tests[bad][0]+'.';f.elements['note'+bad].focus();return}
-   db.set(id,record);
-   if(e.submitter?.value==='file')download('ElectroRoute-checks-'+id+'.json',JSON.stringify({site:id,name:site.name,district:site.district,exported:new Date().toISOString(),review:'Self-reported field notes only. No confirmed approval.',checks:record.map((v,i)=>({item:tests[i][0],...v}))},null,2),'application/json');
-   dlg.close();render(false,true);toast('Checks saved in this tab. Ranking stays simulated.')
-  }
+ function present(){
+   if(!api)return;
+   api.jump(pending.key,pending.panel);
  }
- document.addEventListener('click',e=>{const b=e.target.closest('[data-survey]');if(b)open(+b.dataset.survey)});
- return {summary,overview};
+ function open(key='',panel='record'){
+   pending={key,panel};
+   if(!desk.open)desk.showModal();
+   if(!initialized){
+     initialized=true;
+     frame.src='puja-v1/site-check.html?v=29dec26b';
+   }else present()
+ }
+ function ready(win,child){
+   if(frame.contentWindow!==win)return;
+   api=child;present()
+ }
+ function finish(){
+   if(api)for(const [key,val] of api.summaries())summaries.set(key,val);
+   if(desk.open)desk.close()
+ }
+ desk.querySelector('button').onclick=finish;
+ desk.addEventListener('cancel',e=>{e.preventDefault();finish()});
+ desk.addEventListener('close',()=>{if(state.selected)render(false,true)});
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-land],[data-land-around],[data-survey]');if(!b)return;
+   if(b.dataset.survey)open('P'+b.dataset.survey,'check');
+   else if(b.dataset.landAround)open('P'+b.dataset.landAround);
+   else open()
+ });
+ return {overview,summary,open,ready,finish};
 })();
+
+window.FieldCheck=FieldCheck;
 
 const state={...Bengal.defaults,blocked:[],tab:'explore',district:'',filter:'all',query:'',sort:'rank',selected:null,
   compare:[1035,1017],trip:[1034,1017],range:220,funded:false,training:Bengal.csv(),gps:null};
@@ -1461,7 +1470,7 @@ function guide(){
  '<h3>Suitability and demand</h3><p>Each site has 12 synthetic traffic counters. Each flow is weighted by exp(−distance² / 2σ²), using great-circle distance. The EV share and an assumed 8.2% capture rate convert flow into possible sessions. Served demand is capped at simulated capacity.</p>'+
  '<p>Points out of 100 are allocated across '+Object.entries(Bengal.factors).map(([k,v])=>k.toLowerCase()+' '+v).join(', ')+'. Engineering indices are simulated. Verify land rights, grid, parking and zoning before planning a build.</p>'+
  '<p>Simple ROI assumes ₹65 contribution per session and ₹3 lakh yearly fixed cost. It excludes finance and tax. Budget optimization uses exact whole-lakh knapsack with an optional one-site limit per district. Sites are treated independently.</p>'+
- '<h3>Voice and privacy</h3><p>Electra uses local intent retrieval and planning functions. Start voice enables follow-up turns until stopped or interrupted. Browser recognition may process audio online. For common questions, Electra uses Bengali and Hindi voices when installed. Other answers and missing voices use English. GPS is opt-in, used in memory. Street maps contact OpenStreetMap. The atlas is generalized, with illustrative rivers and town links.</p>'+
+ '<h3>Voice and privacy</h3><p>Electra uses local intent retrieval and planning functions. Type a question or tap a suggestion to hear replies. Online voices may process text remotely. For common questions, Electra uses Bengali and Hindi voices when installed. Other answers and missing voices use English. Use a town or enter coordinates manually. Street maps contact OpenStreetMap. The atlas is generalized, with illustrative rivers and town links.</p>'+
  '<p>© 2026 Dhruv Mehta · ElectroRoute. All rights reserved. Third-party materials retain their respective licences.</p><p>Leaflet 1.9.4 · © Vladimir Agafonkin and CloudMade. Inter font · SIL OFL. Natural Earth via QGIS. '+button('licenses','Licences','','link')+'</p>')
 }
 function exportMenu(){
@@ -1474,7 +1483,7 @@ function restoreScenario(x){
  go('plan')
 }
 function saveSites(fundedOnly,geo){
- const rows=(fundedOnly?plan.sites:sites).map(s=>({site_id:s.id,town:s.name,district:s.district,latitude:s.lat,longitude:s.lng,rank:s.rank,score:+s.score.toFixed(2),weighted_flow:s.traffic,sessions_day:s.served,cost_lakh:s.cost,roi_percent:+s.roi.toFixed(2),infrastructure_status:"unverified",checks_recorded:FieldCheck.overview(s.id).done,issues_recorded:FieldCheck.overview(s.id).issues,grid_index:s.grid,parking_index:s.parking,land_index:s.land,zoning_index:s.zoning,funded:plan.sites.includes(s),offline:state.blocked.includes(s.id),ev_percent:state.ev,sigma_m:state.sigma,budget_lakh:state.budget,one_per_district:state.spread,source:'synthetic'}));
+ const rows=(fundedOnly?plan.sites:sites).map(s=>({site_id:s.id,town:s.name,district:s.district,latitude:s.lat,longitude:s.lng,rank:s.rank,score:+s.score.toFixed(2),weighted_flow:s.traffic,sessions_day:s.served,cost_lakh:s.cost,roi_percent:+s.roi.toFixed(2),infrastructure_status:"unverified",screen_result:FieldCheck.overview(s.id).label,checks_with_references:FieldCheck.overview(s.id).done,issues_recorded:FieldCheck.overview(s.id).issues,grid_index:s.grid,parking_index:s.parking,land_index:s.land,zoning_index:s.zoning,funded:plan.sites.includes(s),offline:state.blocked.includes(s.id),ev_percent:state.ev,sigma_m:state.sigma,budget_lakh:state.budget,one_per_district:state.spread,source:'synthetic'}));
  if(geo)return download('Bengal-candidates.geojson',JSON.stringify({type:'FeatureCollection',features:rows.map(r=>({type:'Feature',geometry:{type:'Point',coordinates:[r.longitude,r.latitude]},properties:r}))}),'application/geo+json');
  if(!rows.length)return toast('The plan has no funded sites.');
  download(fundedOnly?'Bengal-funded.csv':'Bengal-candidates.csv',[Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).join(','))].join('\r\n'))
@@ -1490,11 +1499,21 @@ function report(){
  sites.filter(s=>s.rank<=25||plan.sites.includes(s)).map(s=>'<tr>'+[s.rank,s.name,s.district,fmt(s.score,1),s.served,cash(s.cost),fmt(s.roi,1)+'%',plan.sites.includes(s)?'Yes':'—'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';window.print()
 }
 function locate(){
- if(!navigator.geolocation)return toast('Location is unavailable here. Search a town instead.');
- toast('Requesting a one-time location…');
- navigator.geolocation.getCurrentPosition(({coords})=>{
-   state.gps={lat:coords.latitude,lng:coords.longitude};Geo.setGPS([state.gps.lat,state.gps.lng]);go('explore');state.sort='near';render();const s=visible[0];toast('Nearest proposal · '+s.name+' · '+fmt(Bengal.km(s,state.gps),1)+' km straight line')
- },()=>toast('Location unavailable. Search a town or district.'),{timeout:10000,maximumAge:30000});
+ const towns=[...sites].sort((a,b)=>a.name.localeCompare(b.name));
+ modal('Find nearby proposals','<p>Choose a town centre or enter a reference point in West Bengal. Distances are approximate. This tool does not request your device location.</p>'+
+ '<form id="nearForm" style="display:grid;gap:14px"><label>Town<select id="nearTown" style="width:100%;margin-top:6px"><option value="">Enter coordinates</option>'+towns.map(s=>'<option value="'+s.id+'">'+txt(s.name)+'</option>').join('')+'</select></label>'+
+ '<label>Latitude<input style="width:100%;margin-top:6px" name="lat" type="number" inputmode="decimal" min="21.3" max="27.4" required step="any" placeholder="22.5726"></label>'+
+ '<label>Longitude<input style="width:100%;margin-top:6px" name="lng" type="number" inputmode="decimal" min="85.7" max="90.1" required step="any" placeholder="88.3639"></label>'+
+ '<button class="primary" type="submit">Sort by distance</button></form>');
+ const form=$('#nearForm'),town=$('#nearTown'),{lat,lng}=form.elements;
+ town.onchange=()=>{const s=towns.find(s=>s.id===Number(town.value));lat.value=s?.lat??'';lng.value=s?.lng??''};
+ lat.oninput=lng.oninput=()=>{town.value=''};
+ form.onsubmit=e=>{
+   e.preventDefault();if(!form.reportValidity())return;
+   state.gps={lat:lat.valueAsNumber,lng:lng.valueAsNumber};
+   $('#dialog').close();Geo.setGPS([state.gps.lat,state.gps.lng]);go('explore');state.sort='near';render();
+   const s=visible[0];if(s)toast('Nearest proposal · '+s.name+' · '+fmt(Bengal.km(s,state.gps),1)+' km straight line');
+ };
 }
 function narrate(){
  const body=demo[step];
@@ -1517,7 +1536,7 @@ const demo=[
  ['Lose a site','A funded site is offline. See which sites enter the plan and how many sessions remain.',()=>{planChange({...Bengal.defaults,blocked:[]});block(plan.sites[0].id)}],
  ['Cross the state','Follow a simulated trip from Kolkata to Siliguri with a 15% battery reserve. Change the range.',()=>{state.trip=[nameId('Esplanade'),nameId('Siliguri')];state.range=220;state.funded=false;state.blocked=[];go('route')}],
  ['Check the forecast','Compare the held-out daily errors of ridge regression and yesterday’s count.',()=>go('lab')],
- ['Talk to Electra','Start voice and say “Compare Howrah and Durgapur”, then “Which costs less?”',()=>{go('explore',false);Electra.open()}]
+ ['Ask Electra','Type “Compare Howrah and Durgapur”, then “Which costs less?”',()=>{go('explore',false);Electra.open()}]
 ];
 function tour(index){
  if(index===0&&step<0){saveDemo={...state};Electra.close()}else if(index>=0&&index<step&&saveDemo){Object.assign(state,saveDemo);model=null;Geo.action('sites')}
@@ -1607,7 +1626,7 @@ document.addEventListener('change',async e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(!document.getElementById('fest').hidden)return; if(e.key==='Escape'&&!$('#dialog').open){if(!$('#chat').hidden)Electra.close();else if(step>=0)tour(-1);else if(state.selected){state.selected=null;render()}}
+ if(document.getElementById('fieldWindow').open||!document.getElementById('fest').hidden)return; if(e.key==='Escape'&&!$('#dialog').open){if(!$('#chat').hidden)Electra.close();else if(step>=0)tour(-1);else if(state.selected){state.selected=null;render()}}
  if(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey)){e.preventDefault();Electra.open()}
  if(e.key==='Enter'&&e.target.id==='query'&&visible.length)selectSite(visible[0].id)
 });
@@ -2023,4 +2042,4 @@ const EmailAccounts=(()=>{
  sync();
 })();
 </script>
-<script type="application/octet-stream" id="licenses">Rm9ybWF0OiBodHRwczovL3d3dy5kZWJpYW4ub3JnL2RvYy9wYWNrYWdpbmctbWFudWFscy9jb3B5cmlnaHQtZm9ybWF0LzEuMC8KVXBzdHJlYW0tTmFtZTogTGVhZmxldApVcHN0cmVhbS1Db250YWN0OiBodHRwczovL2dpdGh1Yi5jb20vTGVhZmxldC9MZWFmbGV0L2lzc3VlcwpTb3VyY2U6IGh0dHBzOi8vZ2l0aHViLmNvbS9MZWFmbGV0L0xlYWZsZXQvCiBnaXQ6Ly9naXRodWIuY29tL0xlYWZsZXQvTGVhZmxldAogLgogUmVwYWNrYWdlZCwgZXhjbHVkaW5nIHBvdGVudGlhbGx5IHNvdXJjZS1sZXNzIG1pbmlmaWVkIGZpbGUsCiBjb252ZW5pZW5jZSBjb2RlIGNvcHksIGFuZCBpbWFnZSB3aXRoIGVtYmVkZGVkIG5vbi1mcmVlIElDQyBwcm9maWxlCkZpbGVzLUV4Y2x1ZGVkOgogZGlzdC9sZWFmbGV0LmpzCiBkaXN0L2xlYWZsZXQtc3JjLioKIGRvY3MvZG9jcy9oaWdobGlnaHQKIGRvY3MvZG9jcy9pbWFnZXMvMjAxNi0wNC0xOC1tYWRyaWQtbGVhZmxldC04NjRweC5qcGcKIGRvY3MvZXhhbXBsZXMvY2hvcm9wbGV0aC90aHVtYm5haWwucG5nCiBkb2NzL2V4YW1wbGVzL3F1aWNrLXN0YXJ0L3RodW1ibmFpbC5wbmcKCkZpbGVzOiAqCkNvcHlyaWdodDoKICAyMDEwLTIwMTEgIENsb3VkTWFkZQogIDIwMTAtMjAxOSAgVmxhZGltaXIgQWdhZm9ua2luCkxpY2Vuc2U6IEJTRC0yLWNsYXVzZQpSZWZlcmVuY2U6IHBhY2thZ2UuanNvbgpDb21tZW50OgogTElDRU5TRSBmaWxlIHdhcyB1cGRhdGVkIG9uIDIwMTItMDEtMTEgdG8gY2xhcmlmeSBjb3ZlcmFnZSBvZiBtYWluCiBjb3B5cmlnaHQgaG9sZGVycywgZXZlbiBpZiBzdGlsbCB3cml0dGVuIGFzIGEgY29tYm8gYXQgb3RoZXIgcGxhY2VzLgoKRmlsZXM6IGRlYmlhbi8qCkNvcHlyaWdodDoKICAyMDExICAgICAgICAgICAgICAgICAgICAgICAgICAgQW5kcmV3IEhhcnZleSA8YW5kcmV3LmhhcnZleTRAZ21haWwuY29tPgogIDIwMTAtMjAxNCwyMDE2LTIwMTcsMjAxOS0yMDIxICBKb25hcyBTbWVkZWdhYXJkIDxkckBqb25lcy5kaz4KTGljZW5zZS1HcmFudDoKIFRoaXMgcHJvZ3JhbSBpcyBmcmVlIHNvZnR3YXJlOyB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5IGl0CiB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieSB0aGUKIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbjsgZWl0aGVyIHZlcnNpb24gMywgb3IgKGF0IHlvdXIgb3B0aW9uKSBhbnkKIGxhdGVyIHZlcnNpb24uCkxpY2Vuc2U6IEdQTC0zKwpSZWZlcmVuY2U6IGRlYmlhbi9jb3B5cmlnaHQKCkxpY2Vuc2U6IEJTRC0yLWNsYXVzZQogQWxsIHJpZ2h0cyByZXNlcnZlZC4KIC4KIFJlZGlzdHJpYnV0aW9uIGFuZCB1c2UgaW4gc291cmNlIGFuZCBiaW5hcnkgZm9ybXMsIHdpdGggb3Igd2l0aG91dAogbW9kaWZpY2F0aW9uLCBhcmUgcGVybWl0dGVkIHByb3ZpZGVkIHRoYXQgdGhlIGZvbGxvd2luZyBjb25kaXRpb25zIGFyZQogbWV0OgogLgogIDEuIFJlZGlzdHJpYnV0aW9ucyBvZiBzb3VyY2UgY29kZSBtdXN0IHJldGFpbiB0aGUgYWJvdmUgY29weXJpZ2h0CiAgICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyLgogLgogIDIuIFJlZGlzdHJpYnV0aW9ucyBpbiBiaW5hcnkgZm9ybSBtdXN0IHJlcHJvZHVjZSB0aGUgYWJvdmUgY29weXJpZ2h0CiAgICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyIGluIHRoZQogICAgIGRvY3VtZW50YXRpb24gYW5kL29yIG90aGVyIG1hdGVyaWFscyBwcm92aWRlZCB3aXRoIHRoZQogICAgIGRpc3RyaWJ1dGlvbi4KIC4KIFRISVMgU09GVFdBUkUgSVMgUFJPVklERUQgQlkgVEhFIENPUFlSSUdIVCBIT0xERVJTIEFORCBDT05UUklCVVRPUlMgIkFTCiBJUyIgQU5EIEFOWSBFWFBSRVNTIE9SIElNUExJRUQgV0FSUkFOVElFUywgSU5DTFVESU5HLCBCVVQgTk9UIExJTUlURUQKIFRPLCBUSEUgSU1QTElFRCBXQVJSQU5USUVTIE9GIE1FUkNIQU5UQUJJTElUWSBBTkQgRklUTkVTUyBGT1IgQQogUEFSVElDVUxBUiBQVVJQT1NFIEFSRSBESVNDTEFJTUVELiBJTiBOTyBFVkVOVCBTSEFMTCBUSEUgQ09QWVJJR0hUCiBIT0xERVIgT1IgQ09OVFJJQlVUT1JTIEJFIExJQUJMRSBGT1IgQU5ZIERJUkVDVCwgSU5ESVJFQ1QsIElOQ0lERU5UQUwsCiBTUEVDSUFMLCBFWEVNUExBUlksIE9SIENPTlNFUVVFTlRJQUwgREFNQUdFUyAoSU5DTFVESU5HLCBCVVQgTk9UCiBMSU1JVEVEIFRPLCBQUk9DVVJFTUVOVCBPRiBTVUJTVElUVVRFIEdPT0RTIE9SIFNFUlZJQ0VTOyBMT1NTIE9GIFVTRSwKIERBVEEsIE9SIFBST0ZJVFM7IE9SIEJVU0lORVNTIElOVEVSUlVQVElPTikgSE9XRVZFUiBDQVVTRUQgQU5EIE9OIEFOWQogVEhFT1JZIE9GIExJQUJJTElUWSwgV0hFVEhFUiBJTiBDT05UUkFDVCwgU1RSSUNUIExJQUJJTElUWSwgT1IgVE9SVAogKElOQ0xVRElORyBORUdMSUdFTkNFIE9SIE9USEVSV0lTRSkgQVJJU0lORyBJTiBBTlkgV0FZIE9VVCBPRiBUSEUgVVNFCiBPRiBUSElTIFNPRlRXQVJFLCBFVkVOIElGIEFEVklTRUQgT0YgVEhFIFBPU1NJQklMSVRZIE9GIFNVQ0ggREFNQUdFLgoKTGljZW5zZTogQlNELTMtY2xhdXNlfkNocmlzdGlhbgogUmVkaXN0cmlidXRpb24gYW5kIHVzZSBpbiBzb3VyY2UgYW5kIGJpbmFyeSBmb3Jtcywgd2l0aCBvciB3aXRob3V0CiBtb2RpZmljYXRpb24sIGFyZSBwZXJtaXR0ZWQgcHJvdmlkZWQgdGhhdCB0aGUgZm9sbG93aW5nIGNvbmRpdGlvbnMgYXJlCiBtZXQ6CiAuCiAqIFJlZGlzdHJpYnV0aW9ucyBvZiBzb3VyY2UgY29kZSBtdXN0IHJldGFpbiB0aGUgYWJvdmUgY29weXJpZ2h0CiAgIG5vdGljZSwgdGhpcyBsaXN0IG9mIGNvbmRpdGlvbnMgYW5kIHRoZSBmb2xsb3dpbmcgZGlzY2xhaW1lci4KICogUmVkaXN0cmlidXRpb25zIGluIGJpbmFyeSBmb3JtIG11c3QgcmVwcm9kdWNlIHRoZSBhYm92ZSBjb3B5cmlnaHQKICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyIGluIHRoZQogICBkb2N1bWVudGF0aW9uIGFuZC9vciBvdGhlciBtYXRlcmlhbHMgcHJvdmlkZWQgd2l0aCB0aGUgZGlzdHJpYnV0aW9uLgogKiBOZWl0aGVyIHRoZSBuYW1lIG9mIENocmlzdGlhbiBKb2hhbnNlbiBub3IgdGhlIG5hbWVzIG9mIGhpcwogICBjb250cmlidXRvcnMgbWF5IGJlIHVzZWQgdG8gZW5kb3JzZSBvciBwcm9tb3RlIHByb2R1Y3RzIGRlcml2ZWQgZnJvbQogICB0aGlzIHNvZnR3YXJlIHdpdGhvdXQgc3BlY2lmaWMgcHJpb3Igd3JpdHRlbiBwZXJtaXNzaW9uLgogLgogVEhJUyBTT0ZUV0FSRSBJUyBQUk9WSURFRCBCWSBUSEUgQ09QWVJJR0hUIEhPTERFUlMgQU5EIENPTlRSSUJVVE9SUyAiQVMKIElTIiBBTkQgQU5ZIEVYUFJFU1MgT1IgSU1QTElFRCBXQVJSQU5USUVTLCBJTkNMVURJTkcsIEJVVCBOT1QgTElNSVRFRAogVE8sIFRIRSBJTVBMSUVEIFdBUlJBTlRJRVMgT0YgTUVSQ0hBTlRBQklMSVRZIEFORCBGSVRORVNTIEZPUiBBCiBQQVJUSUNVTEFSIFBVUlBPU0UgQVJFIERJU0NMQUlNRUQuIElOIE5PIEVWRU5UIFNIQUxMIFRIRSBDT1BZUklHSFQKIEhPTERFUiBPUiBDT05UUklCVVRPUlMgQkUgTElBQkxFIEZPUiBBTlkgRElSRUNULCBJTkRJUkVDVCwgSU5DSURFTlRBTCwKIFNQRUNJQUwsIEVYRU1QTEFSWSwgT1IgQ09OU0VRVUVOVElBTCBEQU1BR0VTIChJTkNMVURJTkcsIEJVVCBOT1QKIExJTUlURUQgVE8sIFBST0NVUkVNRU5UIE9GIFNVQlNUSVRVVEUgR09PRFMgT1IgU0VSVklDRVM7IExPU1MgT0YgVVNFLAogREFUQSwgT1IgUFJPRklUUzsgT1IgQlVTSU5FU1MgSU5URVJSVVBUSU9OKSBIT1dFVkVSIENBVVNFRCBBTkQgT04gQU5ZCiBUSEVPUlkgT0YgTElBQklMSVRZLCBXSEVUSEVSIElOIENPTlRSQUNULCBTVFJJQ1QgTElBQklMSVRZLCBPUiBUT1JUCiAoSU5DTFVESU5HIE5FR0xJR0VOQ0UgT1IgT1RIRVJXSVNFKSBBUklTSU5HIElOIEFOWSBXQVkgT1VUIE9GIFRIRSBVU0UKIE9GIFRISVMgU09GVFdBUkUsIEVWRU4gSUYgQURWSVNFRCBPRiBUSEUgUE9TU0lCSUxJVFkgT0YgU1VDSCBEQU1BR0UuCgpMaWNlbnNlOiBHUEwtMysKUmVmZXJlbmNlOiAvdXNyL3NoYXJlL2NvbW1vbi1saWNlbnNlcy9HUEwtMwpOb3RvIFNhbnMgQmVuZ2FsaS4gQ29weXJpZ2h0IDIwMTcgR29vZ2xlIEluYy4gQWxsIFJpZ2h0cyBSZXNlcnZlZC4KTm90byBTYW5zIERldmFuYWdhcmkuIENvcHlyaWdodCAyMDE1IEdvb2dsZSBJbmMuIEFsbCBSaWdodHMgUmVzZXJ2ZWQuCkJvdGggZm9udHMgYXJlIHJlZGlzdHJpYnV0ZWQgaW4gV09GRjIgZm9ybWF0IHVuZGVyIHRoZSBTSUwgT0ZMIDEuMSBiZWxvdy4KCkNvcHlyaWdodCAyMDIwIFRoZSBJbnRlciBQcm9qZWN0IEF1dGhvcnMgKGh0dHBzOi8vZ2l0aHViLmNvbS9yc21zL2ludGVyKQoKVGhpcyBGb250IFNvZnR3YXJlIGlzIGxpY2Vuc2VkIHVuZGVyIHRoZSBTSUwgT3BlbiBGb250IExpY2Vuc2UsIFZlcnNpb24gMS4xLgpUaGlzIGxpY2Vuc2UgaXMgY29waWVkIGJlbG93LCBhbmQgaXMgYWxzbyBhdmFpbGFibGUgd2l0aCBhIEZBUSBhdDoKaHR0cHM6Ly9zY3JpcHRzLnNpbC5vcmcvT0ZMCgoKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KU0lMIE9QRU4gRk9OVCBMSUNFTlNFIFZlcnNpb24gMS4xIC0gMjYgRmVicnVhcnkgMjAwNwotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKUFJFQU1CTEUKVGhlIGdvYWxzIG9mIHRoZSBPcGVuIEZvbnQgTGljZW5zZSAoT0ZMKSBhcmUgdG8gc3RpbXVsYXRlIHdvcmxkd2lkZQpkZXZlbG9wbWVudCBvZiBjb2xsYWJvcmF0aXZlIGZvbnQgcHJvamVjdHMsIHRvIHN1cHBvcnQgdGhlIGZvbnQgY3JlYXRpb24KZWZmb3J0cyBvZiBhY2FkZW1pYyBhbmQgbGluZ3Vpc3RpYyBjb21tdW5pdGllcywgYW5kIHRvIHByb3ZpZGUgYSBmcmVlIGFuZApvcGVuIGZyYW1ld29yayBpbiB3aGljaCBmb250cyBtYXkgYmUgc2hhcmVkIGFuZCBpbXByb3ZlZCBpbiBwYXJ0bmVyc2hpcAp3aXRoIG90aGVycy4KClRoZSBPRkwgYWxsb3dzIHRoZSBsaWNlbnNlZCBmb250cyB0byBiZSB1c2VkLCBzdHVkaWVkLCBtb2RpZmllZCBhbmQKcmVkaXN0cmlidXRlZCBmcmVlbHkgYXMgbG9uZyBhcyB0aGV5IGFyZSBub3Qgc29sZCBieSB0aGVtc2VsdmVzLiBUaGUKZm9udHMsIGluY2x1ZGluZyBhbnkgZGVyaXZhdGl2ZSB3b3JrcywgY2FuIGJlIGJ1bmRsZWQsIGVtYmVkZGVkLCAKcmVkaXN0cmlidXRlZCBhbmQvb3Igc29sZCB3aXRoIGFueSBzb2Z0d2FyZSBwcm92aWRlZCB0aGF0IGFueSByZXNlcnZlZApuYW1lcyBhcmUgbm90IHVzZWQgYnkgZGVyaXZhdGl2ZSB3b3Jrcy4gVGhlIGZvbnRzIGFuZCBkZXJpdmF0aXZlcywKaG93ZXZlciwgY2Fubm90IGJlIHJlbGVhc2VkIHVuZGVyIGFueSBvdGhlciB0eXBlIG9mIGxpY2Vuc2UuIFRoZQpyZXF1aXJlbWVudCBmb3IgZm9udHMgdG8gcmVtYWluIHVuZGVyIHRoaXMgbGljZW5zZSBkb2VzIG5vdCBhcHBseQp0byBhbnkgZG9jdW1lbnQgY3JlYXRlZCB1c2luZyB0aGUgZm9udHMgb3IgdGhlaXIgZGVyaXZhdGl2ZXMuCgpERUZJTklUSU9OUwoiRm9udCBTb2Z0d2FyZSIgcmVmZXJzIHRvIHRoZSBzZXQgb2YgZmlsZXMgcmVsZWFzZWQgYnkgdGhlIENvcHlyaWdodApIb2xkZXIocykgdW5kZXIgdGhpcyBsaWNlbnNlIGFuZCBjbGVhcmx5IG1hcmtlZCBhcyBzdWNoLiBUaGlzIG1heQppbmNsdWRlIHNvdXJjZSBmaWxlcywgYnVpbGQgc2NyaXB0cyBhbmQgZG9jdW1lbnRhdGlvbi4KCiJSZXNlcnZlZCBGb250IE5hbWUiIHJlZmVycyB0byBhbnkgbmFtZXMgc3BlY2lmaWVkIGFzIHN1Y2ggYWZ0ZXIgdGhlCmNvcHlyaWdodCBzdGF0ZW1lbnQocykuCgoiT3JpZ2luYWwgVmVyc2lvbiIgcmVmZXJzIHRvIHRoZSBjb2xsZWN0aW9uIG9mIEZvbnQgU29mdHdhcmUgY29tcG9uZW50cyBhcwpkaXN0cmlidXRlZCBieSB0aGUgQ29weXJpZ2h0IEhvbGRlcihzKS4KCiJNb2RpZmllZCBWZXJzaW9uIiByZWZlcnMgdG8gYW55IGRlcml2YXRpdmUgbWFkZSBieSBhZGRpbmcgdG8sIGRlbGV0aW5nLApvciBzdWJzdGl0dXRpbmcgLS0gaW4gcGFydCBvciBpbiB3aG9sZSAtLSBhbnkgb2YgdGhlIGNvbXBvbmVudHMgb2YgdGhlCk9yaWdpbmFsIFZlcnNpb24sIGJ5IGNoYW5naW5nIGZvcm1hdHMgb3IgYnkgcG9ydGluZyB0aGUgRm9udCBTb2Z0d2FyZSB0byBhCm5ldyBlbnZpcm9ubWVudC4KCiJBdXRob3IiIHJlZmVycyB0byBhbnkgZGVzaWduZXIsIGVuZ2luZWVyLCBwcm9ncmFtbWVyLCB0ZWNobmljYWwKd3JpdGVyIG9yIG90aGVyIHBlcnNvbiB3aG8gY29udHJpYnV0ZWQgdG8gdGhlIEZvbnQgU29mdHdhcmUuCgpQRVJNSVNTSU9OICYgQ09ORElUSU9OUwpQZXJtaXNzaW9uIGlzIGhlcmVieSBncmFudGVkLCBmcmVlIG9mIGNoYXJnZSwgdG8gYW55IHBlcnNvbiBvYnRhaW5pbmcKYSBjb3B5IG9mIHRoZSBGb250IFNvZnR3YXJlLCB0byB1c2UsIHN0dWR5LCBjb3B5LCBtZXJnZSwgZW1iZWQsIG1vZGlmeSwKcmVkaXN0cmlidXRlLCBhbmQgc2VsbCBtb2RpZmllZCBhbmQgdW5tb2RpZmllZCBjb3BpZXMgb2YgdGhlIEZvbnQKU29mdHdhcmUsIHN1YmplY3QgdG8gdGhlIGZvbGxvd2luZyBjb25kaXRpb25zOgoKMSkgTmVpdGhlciB0aGUgRm9udCBTb2Z0d2FyZSBub3IgYW55IG9mIGl0cyBpbmRpdmlkdWFsIGNvbXBvbmVudHMsCmluIE9yaWdpbmFsIG9yIE1vZGlmaWVkIFZlcnNpb25zLCBtYXkgYmUgc29sZCBieSBpdHNlbGYuCgoyKSBPcmlnaW5hbCBvciBNb2RpZmllZCBWZXJzaW9ucyBvZiB0aGUgRm9udCBTb2Z0d2FyZSBtYXkgYmUgYnVuZGxlZCwKcmVkaXN0cmlidXRlZCBhbmQvb3Igc29sZCB3aXRoIGFueSBzb2Z0d2FyZSwgcHJvdmlkZWQgdGhhdCBlYWNoIGNvcHkKY29udGFpbnMgdGhlIGFib3ZlIGNvcHlyaWdodCBub3RpY2UgYW5kIHRoaXMgbGljZW5zZS4gVGhlc2UgY2FuIGJlCmluY2x1ZGVkIGVpdGhlciBhcyBzdGFuZC1hbG9uZSB0ZXh0IGZpbGVzLCBodW1hbi1yZWFkYWJsZSBoZWFkZXJzIG9yCmluIHRoZSBhcHByb3ByaWF0ZSBtYWNoaW5lLXJlYWRhYmxlIG1ldGFkYXRhIGZpZWxkcyB3aXRoaW4gdGV4dCBvcgpiaW5hcnkgZmlsZXMgYXMgbG9uZyBhcyB0aG9zZSBmaWVsZHMgY2FuIGJlIGVhc2lseSB2aWV3ZWQgYnkgdGhlIHVzZXIuCgozKSBObyBNb2RpZmllZCBWZXJzaW9uIG9mIHRoZSBGb250IFNvZnR3YXJlIG1heSB1c2UgdGhlIFJlc2VydmVkIEZvbnQKTmFtZShzKSB1bmxlc3MgZXhwbGljaXQgd3JpdHRlbiBwZXJtaXNzaW9uIGlzIGdyYW50ZWQgYnkgdGhlIGNvcnJlc3BvbmRpbmcKQ29weXJpZ2h0IEhvbGRlci4gVGhpcyByZXN0cmljdGlvbiBvbmx5IGFwcGxpZXMgdG8gdGhlIHByaW1hcnkgZm9udCBuYW1lIGFzCnByZXNlbnRlZCB0byB0aGUgdXNlcnMuCgo0KSBUaGUgbmFtZShzKSBvZiB0aGUgQ29weXJpZ2h0IEhvbGRlcihzKSBvciB0aGUgQXV0aG9yKHMpIG9mIHRoZSBGb250ClNvZnR3YXJlIHNoYWxsIG5vdCBiZSB1c2VkIHRvIHByb21vdGUsIGVuZG9yc2Ugb3IgYWR2ZXJ0aXNlIGFueQpNb2RpZmllZCBWZXJzaW9uLCBleGNlcHQgdG8gYWNrbm93bGVkZ2UgdGhlIGNvbnRyaWJ1dGlvbihzKSBvZiB0aGUKQ29weXJpZ2h0IEhvbGRlcihzKSBhbmQgdGhlIEF1dGhvcihzKSBvciB3aXRoIHRoZWlyIGV4cGxpY2l0IHdyaXR0ZW4KcGVybWlzc2lvbi4KCjUpIFRoZSBGb250IFNvZnR3YXJlLCBtb2RpZmllZCBvciB1bm1vZGlmaWVkLCBpbiBwYXJ0IG9yIGluIHdob2xlLAptdXN0IGJlIGRpc3RyaWJ1dGVkIGVudGlyZWx5IHVuZGVyIHRoaXMgbGljZW5zZSwgYW5kIG11c3Qgbm90IGJlCmRpc3RyaWJ1dGVkIHVuZGVyIGFueSBvdGhlciBsaWNlbnNlLiBUaGUgcmVxdWlyZW1lbnQgZm9yIGZvbnRzIHRvCnJlbWFpbiB1bmRlciB0aGlzIGxpY2Vuc2UgZG9lcyBub3QgYXBwbHkgdG8gYW55IGRvY3VtZW50IGNyZWF0ZWQKdXNpbmcgdGhlIEZvbnQgU29mdHdhcmUuCgpURVJNSU5BVElPTgpUaGlzIGxpY2Vuc2UgYmVjb21lcyBudWxsIGFuZCB2b2lkIGlmIGFueSBvZiB0aGUgYWJvdmUgY29uZGl0aW9ucyBhcmUKbm90IG1ldC4KCkRJU0NMQUlNRVIKVEhFIEZPTlQgU09GVFdBUkUgSVMgUFJPVklERUQgIkFTIElTIiwgV0lUSE9VVCBXQVJSQU5UWSBPRiBBTlkgS0lORCwKRVhQUkVTUyBPUiBJTVBMSUVELCBJTkNMVURJTkcgQlVUIE5PVCBMSU1JVEVEIFRPIEFOWSBXQVJSQU5USUVTIE9GCk1FUkNIQU5UQUJJTElUWSwgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UgQU5EIE5PTklORlJJTkdFTUVOVApPRiBDT1BZUklHSFQsIFBBVEVOVCwgVFJBREVNQVJLLCBPUiBPVEhFUiBSSUdIVC4gSU4gTk8gRVZFTlQgU0hBTEwgVEhFCkNPUFlSSUdIVCBIT0xERVIgQkUgTElBQkxFIEZPUiBBTlkgQ0xBSU0sIERBTUFHRVMgT1IgT1RIRVIgTElBQklMSVRZLApJTkNMVURJTkcgQU5ZIEdFTkVSQUwsIFNQRUNJQUwsIElORElSRUNULCBJTkNJREVOVEFMLCBPUiBDT05TRVFVRU5USUFMCkRBTUFHRVMsIFdIRVRIRVIgSU4gQU4gQUNUSU9OIE9GIENPTlRSQUNULCBUT1JUIE9SIE9USEVSV0lTRSwgQVJJU0lORwpGUk9NLCBPVVQgT0YgVEhFIFVTRSBPUiBJTkFCSUxJVFkgVE8gVVNFIFRIRSBGT05UIFNPRlRXQVJFIE9SIEZST00KT1RIRVIgREVBTElOR1MgSU4gVEhFIEZPTlQgU09GVFdBUkUuCg==</script><script src="puja-v1/festival.js"></script></body></html>
+<script type="application/octet-stream" id="licenses">Rm9ybWF0OiBodHRwczovL3d3dy5kZWJpYW4ub3JnL2RvYy9wYWNrYWdpbmctbWFudWFscy9jb3B5cmlnaHQtZm9ybWF0LzEuMC8KVXBzdHJlYW0tTmFtZTogTGVhZmxldApVcHN0cmVhbS1Db250YWN0OiBodHRwczovL2dpdGh1Yi5jb20vTGVhZmxldC9MZWFmbGV0L2lzc3VlcwpTb3VyY2U6IGh0dHBzOi8vZ2l0aHViLmNvbS9MZWFmbGV0L0xlYWZsZXQvCiBnaXQ6Ly9naXRodWIuY29tL0xlYWZsZXQvTGVhZmxldAogLgogUmVwYWNrYWdlZCwgZXhjbHVkaW5nIHBvdGVudGlhbGx5IHNvdXJjZS1sZXNzIG1pbmlmaWVkIGZpbGUsCiBjb252ZW5pZW5jZSBjb2RlIGNvcHksIGFuZCBpbWFnZSB3aXRoIGVtYmVkZGVkIG5vbi1mcmVlIElDQyBwcm9maWxlCkZpbGVzLUV4Y2x1ZGVkOgogZGlzdC9sZWFmbGV0LmpzCiBkaXN0L2xlYWZsZXQtc3JjLioKIGRvY3MvZG9jcy9oaWdobGlnaHQKIGRvY3MvZG9jcy9pbWFnZXMvMjAxNi0wNC0xOC1tYWRyaWQtbGVhZmxldC04NjRweC5qcGcKIGRvY3MvZXhhbXBsZXMvY2hvcm9wbGV0aC90aHVtYm5haWwucG5nCiBkb2NzL2V4YW1wbGVzL3F1aWNrLXN0YXJ0L3RodW1ibmFpbC5wbmcKCkZpbGVzOiAqCkNvcHlyaWdodDoKICAyMDEwLTIwMTEgIENsb3VkTWFkZQogIDIwMTAtMjAxOSAgVmxhZGltaXIgQWdhZm9ua2luCkxpY2Vuc2U6IEJTRC0yLWNsYXVzZQpSZWZlcmVuY2U6IHBhY2thZ2UuanNvbgpDb21tZW50OgogTElDRU5TRSBmaWxlIHdhcyB1cGRhdGVkIG9uIDIwMTItMDEtMTEgdG8gY2xhcmlmeSBjb3ZlcmFnZSBvZiBtYWluCiBjb3B5cmlnaHQgaG9sZGVycywgZXZlbiBpZiBzdGlsbCB3cml0dGVuIGFzIGEgY29tYm8gYXQgb3RoZXIgcGxhY2VzLgoKRmlsZXM6IGRlYmlhbi8qCkNvcHlyaWdodDoKICAyMDExICAgICAgICAgICAgICAgICAgICAgICAgICAgQW5kcmV3IEhhcnZleSA8YW5kcmV3LmhhcnZleTRAZ21haWwuY29tPgogIDIwMTAtMjAxNCwyMDE2LTIwMTcsMjAxOS0yMDIxICBKb25hcyBTbWVkZWdhYXJkIDxkckBqb25lcy5kaz4KTGljZW5zZS1HcmFudDoKIFRoaXMgcHJvZ3JhbSBpcyBmcmVlIHNvZnR3YXJlOyB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5IGl0CiB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieSB0aGUKIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbjsgZWl0aGVyIHZlcnNpb24gMywgb3IgKGF0IHlvdXIgb3B0aW9uKSBhbnkKIGxhdGVyIHZlcnNpb24uCkxpY2Vuc2U6IEdQTC0zKwpSZWZlcmVuY2U6IGRlYmlhbi9jb3B5cmlnaHQKCkxpY2Vuc2U6IEJTRC0yLWNsYXVzZQogQWxsIHJpZ2h0cyByZXNlcnZlZC4KIC4KIFJlZGlzdHJpYnV0aW9uIGFuZCB1c2UgaW4gc291cmNlIGFuZCBiaW5hcnkgZm9ybXMsIHdpdGggb3Igd2l0aG91dAogbW9kaWZpY2F0aW9uLCBhcmUgcGVybWl0dGVkIHByb3ZpZGVkIHRoYXQgdGhlIGZvbGxvd2luZyBjb25kaXRpb25zIGFyZQogbWV0OgogLgogIDEuIFJlZGlzdHJpYnV0aW9ucyBvZiBzb3VyY2UgY29kZSBtdXN0IHJldGFpbiB0aGUgYWJvdmUgY29weXJpZ2h0CiAgICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyLgogLgogIDIuIFJlZGlzdHJpYnV0aW9ucyBpbiBiaW5hcnkgZm9ybSBtdXN0IHJlcHJvZHVjZSB0aGUgYWJvdmUgY29weXJpZ2h0CiAgICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyIGluIHRoZQogICAgIGRvY3VtZW50YXRpb24gYW5kL29yIG90aGVyIG1hdGVyaWFscyBwcm92aWRlZCB3aXRoIHRoZQogICAgIGRpc3RyaWJ1dGlvbi4KIC4KIFRISVMgU09GVFdBUkUgSVMgUFJPVklERUQgQlkgVEhFIENPUFlSSUdIVCBIT0xERVJTIEFORCBDT05UUklCVVRPUlMgIkFTCiBJUyIgQU5EIEFOWSBFWFBSRVNTIE9SIElNUExJRUQgV0FSUkFOVElFUywgSU5DTFVESU5HLCBCVVQgTk9UIExJTUlURUQKIFRPLCBUSEUgSU1QTElFRCBXQVJSQU5USUVTIE9GIE1FUkNIQU5UQUJJTElUWSBBTkQgRklUTkVTUyBGT1IgQQogUEFSVElDVUxBUiBQVVJQT1NFIEFSRSBESVNDTEFJTUVELiBJTiBOTyBFVkVOVCBTSEFMTCBUSEUgQ09QWVJJR0hUCiBIT0xERVIgT1IgQ09OVFJJQlVUT1JTIEJFIExJQUJMRSBGT1IgQU5ZIERJUkVDVCwgSU5ESVJFQ1QsIElOQ0lERU5UQUwsCiBTUEVDSUFMLCBFWEVNUExBUlksIE9SIENPTlNFUVVFTlRJQUwgREFNQUdFUyAoSU5DTFVESU5HLCBCVVQgTk9UCiBMSU1JVEVEIFRPLCBQUk9DVVJFTUVOVCBPRiBTVUJTVElUVVRFIEdPT0RTIE9SIFNFUlZJQ0VTOyBMT1NTIE9GIFVTRSwKIERBVEEsIE9SIFBST0ZJVFM7IE9SIEJVU0lORVNTIElOVEVSUlVQVElPTikgSE9XRVZFUiBDQVVTRUQgQU5EIE9OIEFOWQogVEhFT1JZIE9GIExJQUJJTElUWSwgV0hFVEhFUiBJTiBDT05UUkFDVCwgU1RSSUNUIExJQUJJTElUWSwgT1IgVE9SVAogKElOQ0xVRElORyBORUdMSUdFTkNFIE9SIE9USEVSV0lTRSkgQVJJU0lORyBJTiBBTlkgV0FZIE9VVCBPRiBUSEUgVVNFCiBPRiBUSElTIFNPRlRXQVJFLCBFVkVOIElGIEFEVklTRUQgT0YgVEhFIFBPU1NJQklMSVRZIE9GIFNVQ0ggREFNQUdFLgoKTGljZW5zZTogQlNELTMtY2xhdXNlfkNocmlzdGlhbgogUmVkaXN0cmlidXRpb24gYW5kIHVzZSBpbiBzb3VyY2UgYW5kIGJpbmFyeSBmb3Jtcywgd2l0aCBvciB3aXRob3V0CiBtb2RpZmljYXRpb24sIGFyZSBwZXJtaXR0ZWQgcHJvdmlkZWQgdGhhdCB0aGUgZm9sbG93aW5nIGNvbmRpdGlvbnMgYXJlCiBtZXQ6CiAuCiAqIFJlZGlzdHJpYnV0aW9ucyBvZiBzb3VyY2UgY29kZSBtdXN0IHJldGFpbiB0aGUgYWJvdmUgY29weXJpZ2h0CiAgIG5vdGljZSwgdGhpcyBsaXN0IG9mIGNvbmRpdGlvbnMgYW5kIHRoZSBmb2xsb3dpbmcgZGlzY2xhaW1lci4KICogUmVkaXN0cmlidXRpb25zIGluIGJpbmFyeSBmb3JtIG11c3QgcmVwcm9kdWNlIHRoZSBhYm92ZSBjb3B5cmlnaHQKICAgbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyIGluIHRoZQogICBkb2N1bWVudGF0aW9uIGFuZC9vciBvdGhlciBtYXRlcmlhbHMgcHJvdmlkZWQgd2l0aCB0aGUgZGlzdHJpYnV0aW9uLgogKiBOZWl0aGVyIHRoZSBuYW1lIG9mIENocmlzdGlhbiBKb2hhbnNlbiBub3IgdGhlIG5hbWVzIG9mIGhpcwogICBjb250cmlidXRvcnMgbWF5IGJlIHVzZWQgdG8gZW5kb3JzZSBvciBwcm9tb3RlIHByb2R1Y3RzIGRlcml2ZWQgZnJvbQogICB0aGlzIHNvZnR3YXJlIHdpdGhvdXQgc3BlY2lmaWMgcHJpb3Igd3JpdHRlbiBwZXJtaXNzaW9uLgogLgogVEhJUyBTT0ZUV0FSRSBJUyBQUk9WSURFRCBCWSBUSEUgQ09QWVJJR0hUIEhPTERFUlMgQU5EIENPTlRSSUJVVE9SUyAiQVMKIElTIiBBTkQgQU5ZIEVYUFJFU1MgT1IgSU1QTElFRCBXQVJSQU5USUVTLCBJTkNMVURJTkcsIEJVVCBOT1QgTElNSVRFRAogVE8sIFRIRSBJTVBMSUVEIFdBUlJBTlRJRVMgT0YgTUVSQ0hBTlRBQklMSVRZIEFORCBGSVRORVNTIEZPUiBBCiBQQVJUSUNVTEFSIFBVUlBPU0UgQVJFIERJU0NMQUlNRUQuIElOIE5PIEVWRU5UIFNIQUxMIFRIRSBDT1BZUklHSFQKIEhPTERFUiBPUiBDT05UUklCVVRPUlMgQkUgTElBQkxFIEZPUiBBTlkgRElSRUNULCBJTkRJUkVDVCwgSU5DSURFTlRBTCwKIFNQRUNJQUwsIEVYRU1QTEFSWSwgT1IgQ09OU0VRVUVOVElBTCBEQU1BR0VTIChJTkNMVURJTkcsIEJVVCBOT1QKIExJTUlURUQgVE8sIFBST0NVUkVNRU5UIE9GIFNVQlNUSVRVVEUgR09PRFMgT1IgU0VSVklDRVM7IExPU1MgT0YgVVNFLAogREFUQSwgT1IgUFJPRklUUzsgT1IgQlVTSU5FU1MgSU5URVJSVVBUSU9OKSBIT1dFVkVSIENBVVNFRCBBTkQgT04gQU5ZCiBUSEVPUlkgT0YgTElBQklMSVRZLCBXSEVUSEVSIElOIENPTlRSQUNULCBTVFJJQ1QgTElBQklMSVRZLCBPUiBUT1JUCiAoSU5DTFVESU5HIE5FR0xJR0VOQ0UgT1IgT1RIRVJXSVNFKSBBUklTSU5HIElOIEFOWSBXQVkgT1VUIE9GIFRIRSBVU0UKIE9GIFRISVMgU09GVFdBUkUsIEVWRU4gSUYgQURWSVNFRCBPRiBUSEUgUE9TU0lCSUxJVFkgT0YgU1VDSCBEQU1BR0UuCgpMaWNlbnNlOiBHUEwtMysKUmVmZXJlbmNlOiAvdXNyL3NoYXJlL2NvbW1vbi1saWNlbnNlcy9HUEwtMwpOb3RvIFNhbnMgQmVuZ2FsaS4gQ29weXJpZ2h0IDIwMTcgR29vZ2xlIEluYy4gQWxsIFJpZ2h0cyBSZXNlcnZlZC4KTm90byBTYW5zIERldmFuYWdhcmkuIENvcHlyaWdodCAyMDE1IEdvb2dsZSBJbmMuIEFsbCBSaWdodHMgUmVzZXJ2ZWQuCkJvdGggZm9udHMgYXJlIHJlZGlzdHJpYnV0ZWQgaW4gV09GRjIgZm9ybWF0IHVuZGVyIHRoZSBTSUwgT0ZMIDEuMSBiZWxvdy4KCkNvcHlyaWdodCAyMDIwIFRoZSBJbnRlciBQcm9qZWN0IEF1dGhvcnMgKGh0dHBzOi8vZ2l0aHViLmNvbS9yc21zL2ludGVyKQoKVGhpcyBGb250IFNvZnR3YXJlIGlzIGxpY2Vuc2VkIHVuZGVyIHRoZSBTSUwgT3BlbiBGb250IExpY2Vuc2UsIFZlcnNpb24gMS4xLgpUaGlzIGxpY2Vuc2UgaXMgY29waWVkIGJlbG93LCBhbmQgaXMgYWxzbyBhdmFpbGFibGUgd2l0aCBhIEZBUSBhdDoKaHR0cHM6Ly9zY3JpcHRzLnNpbC5vcmcvT0ZMCgoKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KU0lMIE9QRU4gRk9OVCBMSUNFTlNFIFZlcnNpb24gMS4xIC0gMjYgRmVicnVhcnkgMjAwNwotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKUFJFQU1CTEUKVGhlIGdvYWxzIG9mIHRoZSBPcGVuIEZvbnQgTGljZW5zZSAoT0ZMKSBhcmUgdG8gc3RpbXVsYXRlIHdvcmxkd2lkZQpkZXZlbG9wbWVudCBvZiBjb2xsYWJvcmF0aXZlIGZvbnQgcHJvamVjdHMsIHRvIHN1cHBvcnQgdGhlIGZvbnQgY3JlYXRpb24KZWZmb3J0cyBvZiBhY2FkZW1pYyBhbmQgbGluZ3Vpc3RpYyBjb21tdW5pdGllcywgYW5kIHRvIHByb3ZpZGUgYSBmcmVlIGFuZApvcGVuIGZyYW1ld29yayBpbiB3aGljaCBmb250cyBtYXkgYmUgc2hhcmVkIGFuZCBpbXByb3ZlZCBpbiBwYXJ0bmVyc2hpcAp3aXRoIG90aGVycy4KClRoZSBPRkwgYWxsb3dzIHRoZSBsaWNlbnNlZCBmb250cyB0byBiZSB1c2VkLCBzdHVkaWVkLCBtb2RpZmllZCBhbmQKcmVkaXN0cmlidXRlZCBmcmVlbHkgYXMgbG9uZyBhcyB0aGV5IGFyZSBub3Qgc29sZCBieSB0aGVtc2VsdmVzLiBUaGUKZm9udHMsIGluY2x1ZGluZyBhbnkgZGVyaXZhdGl2ZSB3b3JrcywgY2FuIGJlIGJ1bmRsZWQsIGVtYmVkZGVkLCAKcmVkaXN0cmlidXRlZCBhbmQvb3Igc29sZCB3aXRoIGFueSBzb2Z0d2FyZSBwcm92aWRlZCB0aGF0IGFueSByZXNlcnZlZApuYW1lcyBhcmUgbm90IHVzZWQgYnkgZGVyaXZhdGl2ZSB3b3Jrcy4gVGhlIGZvbnRzIGFuZCBkZXJpdmF0aXZlcywKaG93ZXZlciwgY2Fubm90IGJlIHJlbGVhc2VkIHVuZGVyIGFueSBvdGhlciB0eXBlIG9mIGxpY2Vuc2UuIFRoZQpyZXF1aXJlbWVudCBmb3IgZm9udHMgdG8gcmVtYWluIHVuZGVyIHRoaXMgbGljZW5zZSBkb2VzIG5vdCBhcHBseQp0byBhbnkgZG9jdW1lbnQgY3JlYXRlZCB1c2luZyB0aGUgZm9udHMgb3IgdGhlaXIgZGVyaXZhdGl2ZXMuCgpERUZJTklUSU9OUwoiRm9udCBTb2Z0d2FyZSIgcmVmZXJzIHRvIHRoZSBzZXQgb2YgZmlsZXMgcmVsZWFzZWQgYnkgdGhlIENvcHlyaWdodApIb2xkZXIocykgdW5kZXIgdGhpcyBsaWNlbnNlIGFuZCBjbGVhcmx5IG1hcmtlZCBhcyBzdWNoLiBUaGlzIG1heQppbmNsdWRlIHNvdXJjZSBmaWxlcywgYnVpbGQgc2NyaXB0cyBhbmQgZG9jdW1lbnRhdGlvbi4KCiJSZXNlcnZlZCBGb250IE5hbWUiIHJlZmVycyB0byBhbnkgbmFtZXMgc3BlY2lmaWVkIGFzIHN1Y2ggYWZ0ZXIgdGhlCmNvcHlyaWdodCBzdGF0ZW1lbnQocykuCgoiT3JpZ2luYWwgVmVyc2lvbiIgcmVmZXJzIHRvIHRoZSBjb2xsZWN0aW9uIG9mIEZvbnQgU29mdHdhcmUgY29tcG9uZW50cyBhcwpkaXN0cmlidXRlZCBieSB0aGUgQ29weXJpZ2h0IEhvbGRlcihzKS4KCiJNb2RpZmllZCBWZXJzaW9uIiByZWZlcnMgdG8gYW55IGRlcml2YXRpdmUgbWFkZSBieSBhZGRpbmcgdG8sIGRlbGV0aW5nLApvciBzdWJzdGl0dXRpbmcgLS0gaW4gcGFydCBvciBpbiB3aG9sZSAtLSBhbnkgb2YgdGhlIGNvbXBvbmVudHMgb2YgdGhlCk9yaWdpbmFsIFZlcnNpb24sIGJ5IGNoYW5naW5nIGZvcm1hdHMgb3IgYnkgcG9ydGluZyB0aGUgRm9udCBTb2Z0d2FyZSB0byBhCm5ldyBlbnZpcm9ubWVudC4KCiJBdXRob3IiIHJlZmVycyB0byBhbnkgZGVzaWduZXIsIGVuZ2luZWVyLCBwcm9ncmFtbWVyLCB0ZWNobmljYWwKd3JpdGVyIG9yIG90aGVyIHBlcnNvbiB3aG8gY29udHJpYnV0ZWQgdG8gdGhlIEZvbnQgU29mdHdhcmUuCgpQRVJNSVNTSU9OICYgQ09ORElUSU9OUwpQZXJtaXNzaW9uIGlzIGhlcmVieSBncmFudGVkLCBmcmVlIG9mIGNoYXJnZSwgdG8gYW55IHBlcnNvbiBvYnRhaW5pbmcKYSBjb3B5IG9mIHRoZSBGb250IFNvZnR3YXJlLCB0byB1c2UsIHN0dWR5LCBjb3B5LCBtZXJnZSwgZW1iZWQsIG1vZGlmeSwKcmVkaXN0cmlidXRlLCBhbmQgc2VsbCBtb2RpZmllZCBhbmQgdW5tb2RpZmllZCBjb3BpZXMgb2YgdGhlIEZvbnQKU29mdHdhcmUsIHN1YmplY3QgdG8gdGhlIGZvbGxvd2luZyBjb25kaXRpb25zOgoKMSkgTmVpdGhlciB0aGUgRm9udCBTb2Z0d2FyZSBub3IgYW55IG9mIGl0cyBpbmRpdmlkdWFsIGNvbXBvbmVudHMsCmluIE9yaWdpbmFsIG9yIE1vZGlmaWVkIFZlcnNpb25zLCBtYXkgYmUgc29sZCBieSBpdHNlbGYuCgoyKSBPcmlnaW5hbCBvciBNb2RpZmllZCBWZXJzaW9ucyBvZiB0aGUgRm9udCBTb2Z0d2FyZSBtYXkgYmUgYnVuZGxlZCwKcmVkaXN0cmlidXRlZCBhbmQvb3Igc29sZCB3aXRoIGFueSBzb2Z0d2FyZSwgcHJvdmlkZWQgdGhhdCBlYWNoIGNvcHkKY29udGFpbnMgdGhlIGFib3ZlIGNvcHlyaWdodCBub3RpY2UgYW5kIHRoaXMgbGljZW5zZS4gVGhlc2UgY2FuIGJlCmluY2x1ZGVkIGVpdGhlciBhcyBzdGFuZC1hbG9uZSB0ZXh0IGZpbGVzLCBodW1hbi1yZWFkYWJsZSBoZWFkZXJzIG9yCmluIHRoZSBhcHByb3ByaWF0ZSBtYWNoaW5lLXJlYWRhYmxlIG1ldGFkYXRhIGZpZWxkcyB3aXRoaW4gdGV4dCBvcgpiaW5hcnkgZmlsZXMgYXMgbG9uZyBhcyB0aG9zZSBmaWVsZHMgY2FuIGJlIGVhc2lseSB2aWV3ZWQgYnkgdGhlIHVzZXIuCgozKSBObyBNb2RpZmllZCBWZXJzaW9uIG9mIHRoZSBGb250IFNvZnR3YXJlIG1heSB1c2UgdGhlIFJlc2VydmVkIEZvbnQKTmFtZShzKSB1bmxlc3MgZXhwbGljaXQgd3JpdHRlbiBwZXJtaXNzaW9uIGlzIGdyYW50ZWQgYnkgdGhlIGNvcnJlc3BvbmRpbmcKQ29weXJpZ2h0IEhvbGRlci4gVGhpcyByZXN0cmljdGlvbiBvbmx5IGFwcGxpZXMgdG8gdGhlIHByaW1hcnkgZm9udCBuYW1lIGFzCnByZXNlbnRlZCB0byB0aGUgdXNlcnMuCgo0KSBUaGUgbmFtZShzKSBvZiB0aGUgQ29weXJpZ2h0IEhvbGRlcihzKSBvciB0aGUgQXV0aG9yKHMpIG9mIHRoZSBGb250ClNvZnR3YXJlIHNoYWxsIG5vdCBiZSB1c2VkIHRvIHByb21vdGUsIGVuZG9yc2Ugb3IgYWR2ZXJ0aXNlIGFueQpNb2RpZmllZCBWZXJzaW9uLCBleGNlcHQgdG8gYWNrbm93bGVkZ2UgdGhlIGNvbnRyaWJ1dGlvbihzKSBvZiB0aGUKQ29weXJpZ2h0IEhvbGRlcihzKSBhbmQgdGhlIEF1dGhvcihzKSBvciB3aXRoIHRoZWlyIGV4cGxpY2l0IHdyaXR0ZW4KcGVybWlzc2lvbi4KCjUpIFRoZSBGb250IFNvZnR3YXJlLCBtb2RpZmllZCBvciB1bm1vZGlmaWVkLCBpbiBwYXJ0IG9yIGluIHdob2xlLAptdXN0IGJlIGRpc3RyaWJ1dGVkIGVudGlyZWx5IHVuZGVyIHRoaXMgbGljZW5zZSwgYW5kIG11c3Qgbm90IGJlCmRpc3RyaWJ1dGVkIHVuZGVyIGFueSBvdGhlciBsaWNlbnNlLiBUaGUgcmVxdWlyZW1lbnQgZm9yIGZvbnRzIHRvCnJlbWFpbiB1bmRlciB0aGlzIGxpY2Vuc2UgZG9lcyBub3QgYXBwbHkgdG8gYW55IGRvY3VtZW50IGNyZWF0ZWQKdXNpbmcgdGhlIEZvbnQgU29mdHdhcmUuCgpURVJNSU5BVElPTgpUaGlzIGxpY2Vuc2UgYmVjb21lcyBudWxsIGFuZCB2b2lkIGlmIGFueSBvZiB0aGUgYWJvdmUgY29uZGl0aW9ucyBhcmUKbm90IG1ldC4KCkRJU0NMQUlNRVIKVEhFIEZPTlQgU09GVFdBUkUgSVMgUFJPVklERUQgIkFTIElTIiwgV0lUSE9VVCBXQVJSQU5UWSBPRiBBTlkgS0lORCwKRVhQUkVTUyBPUiBJTVBMSUVELCBJTkNMVURJTkcgQlVUIE5PVCBMSU1JVEVEIFRPIEFOWSBXQVJSQU5USUVTIE9GCk1FUkNIQU5UQUJJTElUWSwgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UgQU5EIE5PTklORlJJTkdFTUVOVApPRiBDT1BZUklHSFQsIFBBVEVOVCwgVFJBREVNQVJLLCBPUiBPVEhFUiBSSUdIVC4gSU4gTk8gRVZFTlQgU0hBTEwgVEhFCkNPUFlSSUdIVCBIT0xERVIgQkUgTElBQkxFIEZPUiBBTlkgQ0xBSU0sIERBTUFHRVMgT1IgT1RIRVIgTElBQklMSVRZLApJTkNMVURJTkcgQU5ZIEdFTkVSQUwsIFNQRUNJQUwsIElORElSRUNULCBJTkNJREVOVEFMLCBPUiBDT05TRVFVRU5USUFMCkRBTUFHRVMsIFdIRVRIRVIgSU4gQU4gQUNUSU9OIE9GIENPTlRSQUNULCBUT1JUIE9SIE9USEVSV0lTRSwgQVJJU0lORwpGUk9NLCBPVVQgT0YgVEhFIFVTRSBPUiBJTkFCSUxJVFkgVE8gVVNFIFRIRSBGT05UIFNPRlRXQVJFIE9SIEZST00KT1RIRVIgREVBTElOR1MgSU4gVEhFIEZPTlQgU09GVFdBUkUuCg==</script><script src="puja-v1/festival.js?v=29dec26b"></script></body></html>
